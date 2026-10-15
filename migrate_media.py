@@ -1,7 +1,10 @@
 import concurrent.futures, hashlib, json, pathlib, subprocess, zipfile
 root=pathlib.Path('site')
 with zipfile.ZipFile('website.zip') as z:
-    z.extractall(root)
+    # Committed website files take precedence over the legacy bootstrap archive.
+    for entry in z.infolist():
+        if not (root / entry.filename).exists():
+            z.extract(entry, root)
 manifest=json.loads(pathlib.Path('media-index.json').read_text())
 def fetch(item):
     key,meta=item
