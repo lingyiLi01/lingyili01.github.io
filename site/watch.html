@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Selected video | Li Lingyi</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;color:#172b35;max-width:920px;margin:5vh auto;padding:0 1rem}video{width:100%;max-height:70vh;background:#161616}a{color:#14606a}h1{line-height:1.15}</style>
+<main><a href="./#work">Li Lingyi · Full portfolio</a><h1 id="title">Selected video</h1><p id="role"></p><video controls playsinline preload="metadata" hidden></video><p id="status" role="status"></p></main>
+<script src="works.js"></script><script src="vendor/hls.min.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get('id');
+const work = WORKS.find(item => String(item.id) === id);
+const player = document.querySelector('video');
+const statusLine = document.getElementById('status');
+if (work) {
+  document.title = work.en + ' | Li Lingyi';
+  document.getElementById('title').textContent = work.en;
+  document.getElementById('role').textContent = work.role + ' · ' + work.duration;
+  player.hidden = false;
+  player.poster = work.poster;
+  if (player.canPlayType('application/vnd.apple.mpegurl')) {
+    player.src = work.hd;
+  } else if (window.Hls && Hls.isSupported()) {
+    const hls = new Hls();
+    hls.loadSource(work.hd);
+    hls.attachMedia(player);
+    hls.on(Hls.Events.ERROR, (_, data) => {
+      if (data.fatal) statusLine.textContent = 'Video could not load. Please refresh to retry.';
+    });
+  } else {
+    statusLine.textContent = 'Open this link in Safari, Chrome or Edge to play the video.';
+  }
+} else {
+  statusLine.textContent = 'Choose a video from the full portfolio.';
+}
+</script></html>
