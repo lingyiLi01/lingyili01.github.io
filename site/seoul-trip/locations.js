@@ -1,6 +1,9 @@
 /* Public locations in WGS84 (latitude, longitude). A business inside a
    complex uses the building, with the floor in a separate caption. */
 const stops={
+ wcR2:['红路 R2 洗手间',37.5544255,126.9227003,'마포관광정보센터','서울 마포구 홍익로 22','标注旅游信息中心。沿弘益路找 22 号旁的开放洗手间 개방화장실。'],
+ wcR3:['红路 R3 洗手间',37.552479,126.9209321,'레드로드예술실험센터','서울 마포구 잔다리로6길 33','标注红路艺术实验中心。请在建筑旁找 개방화장실（开放洗手间）。'],
+ wcLine2:['地铁站洗手间',37.556670,126.923610,'홍대입구역 2번 출구','서울특별시 마포구 동교동 165 홍대입구역(2호선)','标注弘大入口地铁站中心。到 2 号线闸机外沿 2 号口（2번 출구）标识走。'],
  y:['盐仓站',37.546936,126.874916,'염창역','서울 강서구 공항대로 지하 631','民宿距车站约 5 分钟。这里标的是车站，进门地址请看房东消息。'],
  yout:['去弘大 · 16002',37.546964,126.875005,'염창역.서울도시가스(중)','서울 양천구 목동 560','去程上车站。搭 602 路往弘大入口，在 14015 下车。'],
  yback:['回盐仓 · 16001',37.547145,126.875895,'염창역.서울도시가스(중)','서울 강서구 공항대로 지하 631 부근','回到盐仓在此下车，与去程站台不同。'],
@@ -46,6 +49,6 @@ const dayKeys=[
  ['rice','y','gimpo','arex','incheon','airportFood']
 ];
 const lookupKey=Object.fromEntries(days.flatMap((day,i)=>day.events.map((e,j)=>[e[4],visitKeys[i][j]])));
-const mapZones=[['y','yout','yback','bean','roll','rice'],['hin','oy','mu','da','pork','hout'],['yw','hair','hy','celery','coffee'],['han','rr','beef','it'],['dun','care','porridge','chicken'],['incheon','airportFood','arex'],['gimpo','y','arex'],['gong','yw','han','it'],['park','dun','care']];
-const zoomFor={y:17,yout:18,yback:18,bean:17,roll:17,rice:17,arex:15,incheon:15,airportFood:15,hin:16,hout:16,oy:18,mu:18,da:18,pork:16,yw:16,hair:16,hy:15,celery:15,coffee:15,han:16,rr:16,it:17,beef:17,care:16,chicken:16,dun:16,porridge:16,park:14,gong:12,gimpo:11};
+const mapZones=[['y','yout','yback','bean','roll','rice'],['hin','oy','mu','da','pork','hout','wcR2','wcR3','wcLine2'],['yw','hair','hy','celery','coffee'],['han','rr','beef','it'],['dun','care','porridge','chicken'],['incheon','airportFood','arex'],['gimpo','y','arex'],['gong','yw','han','it'],['park','dun','care']];
+const zoomFor={wcR2:18,wcR3:17,wcLine2:17,y:17,yout:18,yback:18,bean:17,roll:17,rice:17,arex:15,incheon:15,airportFood:15,hin:16,hout:16,oy:18,mu:18,da:18,pork:16,yw:16,hair:16,hy:15,celery:15,coffee:15,han:16,rr:16,it:17,beef:17,care:16,chicken:16,dun:16,porridge:16,park:14,gong:12,gimpo:11};
 const mapStart=['oy','hy','care','incheon'];

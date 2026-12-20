@@ -73,7 +73,7 @@ function albumFood(k,d){
 }
 function galleryCard(k){
  const meal=mealNames[k],d=shotRoute.findIndex(row=>row.includes(k)),n=pictures[k].length;
- return '<article class="photocard">'+btn('gallery:'+k+':0',shot(k)+'<span class="tagline">'+ic('camera',16)+n+' 张</span><span class="kind">'+esc(pictures[k][0].kind)+'</span>','cardshot','查看'+places[k][0]+'的'+n+'张实拍')+'<div class="phtext">'+(meal?'<small>12 月 '+(d+28)+' 日　·　'+meal+'</small>':'')+'<h3>'+btn('gallery:'+k+':0',places[k][0]+' '+ic('arrow',16),'')+'</h3><p>'+places[k][1]+'</p>'+albumFood(k,d)+'<div class="phbuttons">'+mealOptionsForPhoto(k)+btn('gallery:'+k+':0','看相册','btn accent')+(d>=0?btn('day:'+d,'当天行程'):'')+(k==='rr'?btn('rrpage','RR 必逛'):'')+(k==='stay'?btn('stay','民宿资料'):stops[k]?map(k):'')+'</div></div></article>'
+ return '<article class="photocard">'+btn('gallery:'+k+':0',shot(k)+'<span class="tagline">'+ic('camera',16)+n+' 张</span><span class="kind">'+esc(pictures[k][0].kind)+'</span>','cardshot','查看'+places[k][0]+'的'+n+'张实拍')+'<div class="phtext">'+(meal?'<small>12 月 '+(d+28)+' 日　·　'+meal+'</small>':'')+'<h3>'+btn('gallery:'+k+':0',places[k][0]+' '+ic('arrow',16),'')+'</h3>'+koLine7(photoNames7[k])+'<p>'+places[k][1]+'</p>'+albumFood(k,d)+'<div class="phbuttons">'+mealOptionsForPhoto(k)+btn('gallery:'+k+':0','看相册','btn accent')+(d>=0?btn('day:'+d,'当天行程'):'')+(k==='rr'?btn('rrpage','RR 必逛'):'')+(k==='stay'?btn('stay','民宿资料'):stops[k]?map(k):'')+'</div></div></article>'
 }
 function albumPage(){
  let keys=albumFilter===0?groupKeys.flat():albumFilter<4?groupKeys[albumFilter-1]:Array.from(new Set(shotRoute[albumFilter-4].concat([['sz','incheon','gimpo'],['gong'],['park'],['gimpo','sz']][albumFilter-4])));
@@ -85,7 +85,7 @@ function openPhoto(k,start=0){
  const i=(Number(start)+a.length)%a.length,p=a[i],isNew=!box.open||shownGallery?.k!==k;
  shownGallery={k,i};
  if(isNew){
- box.innerHTML='<div class="viewtop"><h2 id="viewtitle">'+places[k][0]+'</h2>'+btn('dismissphoto',ic('close',22),'round','关闭相册')+'</div><div class="viewbody"><div id="photoCanvas"></div><div class="flipper">'+btn('flip:-1',ic('arrow',18)+'上一张','btn back')+'<b aria-live="polite" id="num"></b>'+btn('flip:1','下一张'+ic('arrow',18))+'</div><div id="thumbrack">'+a.map((p,j)=>btn('gallery:'+k+':'+j,shot(k,j),'mini','第'+(j+1)+'张 · '+p.title)).join('')+'</div><div id="viewnote"></div><p class="aboutplace">'+places[k][1]+'</p></div>';
+ box.innerHTML='<div class="viewtop"><h2 id="viewtitle">'+places[k][0]+koLine7(photoNames7[k])+'</h2>'+btn('dismissphoto',ic('close',22),'round','关闭相册')+'</div><div class="viewbody"><div id="photoCanvas"></div><div class="flipper">'+btn('flip:-1',ic('arrow',18)+'上一张','btn back')+'<b aria-live="polite" id="num"></b>'+btn('flip:1','下一张'+ic('arrow',18))+'</div><div id="thumbrack">'+a.map((p,j)=>btn('gallery:'+k+':'+j,shot(k,j),'mini','第'+(j+1)+'张 · '+p.title)).join('')+'</div><div id="viewnote"></div><p class="aboutplace">'+places[k][1]+'</p></div>';
  if(!box.open){box.showModal();document.body.classList.add('locked')}
  }
  const stage=$('#photoCanvas');

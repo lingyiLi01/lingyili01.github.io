@@ -91,8 +91,13 @@ function fToolbar(d){
  const r=fPlan(d),n=r.filter(x=>x.skip).length;
  return '<div class="flowstrip">'+btn('flow:'+d,ic('clock',17)+(fEdited(d)?' 已调整 · '+n+' 项跳过':' 调整节奏'),'fedit')+btn('runs:'+d,'逐站清单','frun')+btn('myhome',ic('home',17)+' 回民宿','frun')+'</div>'+(fEdited(d)?'<p class="fchange">'+fMessage(d)+'</p>':'')
 }
+function stopLine7(d,x){
+ if(d===0&&x.i===2&&x.at===835&&x.name.startsWith('已到仁川'))return koLine7('인천공항 · 수하물 찾는 곳');
+ if(d===0&&x.i===2&&fState(0).byTaxi)return koLine7('일반택시 → 염창역 인근 숙소');
+ return koLine7(eventNames7[d][x.i].ko)
+}
 function fPreviewRows(d,rows,editable){
- return '<div class="frows">'+rows.map(x=>'<div class="frow '+(x.skip?'miss':'')+'">'+btn('node:'+d+':'+x.i,'<span>'+ (x.t==null?days[d].events[x.i][0]:fClock(x.t))+'</span><span><strong>'+x.name+'</strong><small>'+(x.done?'已完成':x.skip||x.tag+(d===0&&x.i<2?' · 深圳时间':x.base!==x.t&&x.base!=null?' · 原 '+fClock(x.base):''))+'</small></span>','frowmain')+(editable&&!x.done&&fCanDrop(d,x.i)&&!(d===0&&rows[4].skip)?btn('fo:'+d+':'+x.i,x.skip?'恢复':'跳过','plain'):editable?'<span class="fpin">'+(x.done?'完成':x.skip?'已省略':x.tag)+'</span>':x.skip?'<span class="fpin">已省略</span>':btn('fdone:'+d+':'+x.i,x.done?'已完成':'完成',x.done?'btn mapbtn':'btn'))+'</div>').join('')+'</div>'
+ return '<div class="frows">'+rows.map(x=>'<div class="frow '+(x.skip?'miss':'')+'">'+btn('node:'+d+':'+x.i,'<span>'+ (x.t==null?days[d].events[x.i][0]:fClock(x.t))+'</span><span><strong>'+esc(x.name)+'</strong>'+stopLine7(d,x)+'<small>'+(x.done?'已完成':x.skip||x.tag+(d===0&&x.i<2?' · 深圳时间':x.base!==x.t&&x.base!=null?' · 原 '+fClock(x.base):''))+'</small></span>','frowmain')+(editable&&!x.done&&fCanDrop(d,x.i)&&!(d===0&&rows[4].skip)?btn('fo:'+d+':'+x.i,x.skip?'恢复':'跳过','plain'):editable?'<span class="fpin">'+(x.done?'完成':x.skip?'已省略':x.tag)+'</span>':x.skip?'<span class="fpin">已省略</span>':btn('fdone:'+d+':'+x.i,x.done?'已完成':'完成',x.done?'btn mapbtn':'btn'))+'</div>').join('')+'</div>'
 }
 function fCanDrop(d,i){return [[6,7],[0,4,6,7],[0,5],[0,3]][d].includes(i)}
 function fShow(d,run=false){
@@ -101,7 +106,7 @@ function fShow(d,run=false){
  let series=(name,values)=>'<div class="fopts">'+values.map(v=>pick(name,v,v?'+'+v+' 分钟':'按原计划')).join('')+'</div>';
  const pace='<h3>怎么走更舒服</h3><div class="fopts">'+pick('mode',0,'原路线')+pick('mode','easy','我累了')+pick('mode','snow','雨雪少走路')+'</div>'+
  '<h3>'+(d===0?'放好行李再歇会':'起晚了，晚点开始')+'</h3>'+series('late',[0,15,30,60])+
- (d<2?'<h3>'+(d===1?'百货试衣再逛一会':'欧利芙洋再逛一会')+'</h3>'+series('extra',[0,15,30,45,60]):'')+
+ (d<2?'<h3>'+(d===1?'百货试衣再逛一会':'欧利芙洋（올리브영）多逛一会')+'</h3>'+series('extra',[0,15,30,45,60]):'')+
  (d===1?'<h3>发廊晚结束，推迟午餐</h3>'+series('lunch',[0,15,30,45]):'')+
  (d===0?btn('arrival','按实际出关时间安排','btn accent'):d===2?'<label class="end5">实际离开诊所的时间<input id="clinicEnd" type="time" value="'+(s.end?fClock(s.end):'')+'"></label>'+btn('fend','安排晚饭和回程','btn accent'):'');
  modal('12 月 '+(28+d)+' 日 · '+(run?'逐站清单':'调整节奏'),'<div class="fmodal">'+(run?actions(btn('flow:'+d,'改时间或跳过','btn accent')+btn('myhome','回民宿')):'<small>点选即保存，只调整这一天。航班、预留预约和 RR 时间不动。切换模式会清除手动跳过。</small>'+pace)+'<p class="fchange">'+fMessage(d)+'</p>'+(d===0&&rows[4].skip?actions(btn('din:bean','盐仓站 · 豆芽汤饭','btn accent')+btn('din:rice','盐仓站 · 宝承会馆')):'')+fPreviewRows(d,rows,!run)+actions(btn('day:'+d,'查看当天行程','btn accent')+btn('freset:'+d,'恢复原计划')+btn('myhome','回民宿'))+'</div>')
@@ -161,8 +166,8 @@ function fBoard(d,min,preview=false){
  if(d===0&&min>=fPlan(0)[3].t&&fPlan(0)[4].skip)act=btn('din:bean','盐仓附近吃什么','btn accent')+btn('myhome','回民宿');
  if(d===3&&min<895)act=btn('air5:out','返程分步指引','btn accent')+btn('flight','航班详情');
  if(d===2&&a?.i===4&&!fState(2).end)act=btn('flow:2','输入结束时间','btn accent')+btn('node:2:5','晚饭选项');
- return '<div class="live5"><div class="fliveTop"><span>12.'+(d+28)+' · '+label+' '+fClock(min)+'</span>'+btn('weather:'+d,skyIcon(f.type)+f.lo+'° ~ '+f.hi+'°','fSky')+'</div><strong class="fhero">'+title+'</strong>'+
- (b?'<div class="fnext"><span>下一站　'+b.name+'</span><b>'+fClock(b.at)+'</b></div>':'')+
+ return '<div class="live5"><div class="fliveTop"><span>12.'+(d+28)+' · '+label+' '+fClock(min)+'</span>'+btn('weather:'+d,skyIcon(f.type)+f.lo+'° ~ '+f.hi+'°','fSky')+'</div><strong class="fhero">'+esc(title)+'</strong>'+(a?stopLine7(d,a):'')+
+ (b?'<div class="fnext"><span>下一站　'+esc(b.name)+stopLine7(d,b)+'</span><b>'+fClock(b.at)+'</b></div>':'')+
  (d===0&&min<635?'<small>深圳时间 '+fClock((min+1380)%1440)+' · 航班 09:35 从深圳起飞</small>':'')+
  (d===3&&min>=895?'<small>计划 18:05 抵达深圳，按深圳当地时间。</small>':'')+
  (d===2&&min>=800&&min<880?'<p>14:20 离开餐厅，预留 20 分钟到诊所。</p>':'')+
@@ -204,9 +209,9 @@ function fTick(){
 setInterval(fTick,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)fTick()})
 function detail5(d,i,text,p=fPlan(d)){
- if(d===0&&i===2&&fState(0).byTaxi)return '从仁川到达层按指示前往普通出租车候车区。请用房东给的地址，车程按 50–80 分钟估计。';
+ if(d===0&&i===2&&fState(0).byTaxi)return '从仁川机场到达层按指示前往普通出租车候车区（일반택시 승강장）。请用房东给的地址，车程按 50–80 分钟估计。';
  if(d===0&&i===3)return '预计 '+fClock(p[3].t)+' 入住，先安顿行李和休息，'+(p[4].skip?'今晚留在盐仓。':fClock(p[4].t)+' 再出门。');
- if(d===0&&i===4)return '在 16002 站搭 602 路到弘大入口站。先去弘益路 20 号，按体力决定逛几家。';
+ if(d===0&&i===4)return '在 16002 站搭 602 路到弘大入口站（홍대입구역 14015）。先去弘益路 20 号（홍익로 20），按体力决定逛几家。';
  if(d===0&&i===2&&fState(0).exit)return '按你填的出关时间预留 90 分钟，机场铁路普通列车转九号线急行，先放行李。';
  if(d===1&&i===5&&p[7].skip)return '先试最想买的衣服，鞋子有余力再看。16:40 前开始结账，保留汉南洞 RR。';
  return text

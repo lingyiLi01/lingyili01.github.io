@@ -99,13 +99,15 @@ function diningAction(cmd){
  const [tip,v1,t1,v2,t2]=diningInfo.plans[k],all=[k,v1,v2],sel=Number(n)||0,id=all[sel]||k,
  [title,ko,loc,when,total,order,say,sKey,o]=diningInfo.venue[id], code=o.key,addr=o.addr||stops[code]?.[4]||'',cn=total<0,
  photo=mealNames[id]?id:null,airport=code==='incheon'||code==='airportFood';
+ const dish=dishNames7[id], menu=(title.endsWith(dish.zh)?'':esc(dish.zh));
+ const menuPair='<div class="din-words">'+(menu?'<span>'+menu+'</span>':'')+'<b>'+(dish.translated?'韩译 · ':'')+'<span lang="ko">'+esc(dish.ko)+'</span></b></div>';
  const srcBtn=(name,text)=>link(diningInfo.src[name],text,'din-src');
- const addrBtns=ko?actions((code?markAt(code,airport?'机场地图':'店铺地图'):link('https://map.naver.com/p/search/'+encodeURIComponent(ko+(id==='duo'?' 이태원':'')),'门店地图','btn mapbtn'))+btn('copy:'+ko,'复制店名')+btn('copy:'+addr,'复制地址')+(o.tel?'<a class="btn" href="tel:'+o.tel.replace(/[^0-9]/g,'')+'">致电门店</a>':'')):'';
+ const addrBtns=ko?actions((code?markAt(code,airport?'机场地图':'店铺地图'):link('https://map.naver.com/p/search/'+encodeURIComponent(ko+(id==='duo'?' 이태원':'')),'门店地图','btn mapbtn'))+btn('copy:'+ko,'复制店名')+(addr?btn('copy:'+addr,'复制地址'):'')+(o.tel?'<a class="btn" href="tel:'+o.tel.replace(/[^0-9]/g,'')+'">致电门店</a>':'')):'';
  modal(places[k][0]+' · 怎么选','<div class="din-root"><p class="din-hint">'+esc(tip)+'</p><div class="din-selector">'+all.map((p,i)=>btn('din:'+k+':'+i,'<small>'+['原计划',t1,t2][i]+'</small><b>'+esc(diningInfo.venue[p][0].split(' · ')[0])+'</b>','din-pick'+(id===p?' din-chosen':''),['原计划','备选一','备选二'][i]+' '+diningInfo.venue[p][0])).join('')+'</div>'+
- '<article class="din-card"><h3>'+esc(title)+'</h3><p>'+esc(loc)+'</p><div class="din-clock">'+ic('clock',16)+'<span>'+esc(when)+'</span></div><div class="din-bill"><small>两人'+(o.est?'预算':'参考')+'</small>'+(cn?yuan(-total):pair(total))+'</div><p>'+esc(order)+'</p>'+
- (ko?actions(btn('dinorder:'+id,o.ask?'韩语询问':'韩语点餐','btn accent')+btn('dinask:0','问等位')+btn('dinask:1','问末单')):'')+
- (o.second?'<div class="din-words"><b lang="ko">'+esc(o.second[2])+'</b>'+actions(btn('dinorder:'+id+':2','点可颂')+btn('copy:'+o.second[2],'复制第二家店名'))+'</div>':'')+
- (ko?'<div class="din-words"><b lang="ko">'+esc(ko)+'</b><span lang="ko">'+esc(addr)+'</span></div>'+addrBtns:'')+
+ '<article class="din-card"><h3>'+esc(title)+'</h3>'+(ko?koLine7(ko):'')+'<p>'+esc(loc)+'</p><div class="din-clock">'+ic('clock',16)+'<span>'+esc(when)+'</span></div><div class="din-bill"><small>两人'+(o.est?'预算':'参考')+'</small>'+(cn?yuan(-total):pair(total))+'</div><p>'+esc(order)+'</p>'+menuPair+
+ (ko?actions(btn('dinorder:'+id,o.ask?'韩语询问':'韩语点餐','btn accent')+btn('copy:'+dish.ko,'复制菜名')+btn('dinask:0','问等位')+btn('dinask:1','问末单')):'')+
+ (o.second?'<div class="din-words"><span>另到泰迪黄油屋买可颂</span><b lang="ko">'+esc(o.second[2])+'</b>'+actions(btn('dinorder:'+id+':2','点可颂')+btn('copy:'+o.second[2],'复制第二家店名'))+'</div>':'')+
+ (ko?(addr?'<small lang="ko">'+esc(addr)+'</small>':'')+addrBtns:'')+
  (photo?'<div class="din-photo">'+strip(photo,0,true)+'</div>':'')+
  '<div class="din-links">'+srcBtn(sKey,cn?'机场官方指引':id==='celery'?'百货楼层表':'查门店资料')+(o.extra?srcBtn(o.extra,'补充资料'):'')+'</div></article>'+
  (ko?'<div class="din-more-words">'+actions(diningInfo.phrases.map(([a],j)=>j<2?'':btn('dinask:'+j,a)).join(''))+'</div>':'')+

@@ -73,7 +73,8 @@ const airlineTrips=[
 ];
 function aircard(idx,small=false){
  const [date,no,t,a,b,u,c,d,duration,url]=airlineTrips[idx];
- return '<section class="boarding"><div class="airtop"><b>'+date+'</b><strong>深圳航空 · '+no+'</strong></div><div class="airbody"><div><strong>'+t+'</strong>'+a+'<small>'+b+'</small></div><div class="flyto">'+ic('plane',22)+'<small>'+duration+'</small></div><div><strong>'+u+'</strong>'+c+'<small>'+d+'</small></div></div>'+(small?btn('flight','往返航班 · 当地时间','plain'):'<p>'+(idx?'10:00 从民宿出门，预计 11:10–11:30 到 T1。预留退税、托运及安检时间，登机口以当日屏幕为准。':'出发建议 06:35 前到深圳机场。落地后先取箱子去盐仓民宿，再轻装去弘大。')+'</p>'+actions(link(url,'班表来源')+btn('day:'+(idx?3:0),'当天行程')+(!idx?btn('arrival','落地到入住','btn accent'):'')))+'</section>'
+ const airportKo=code=>'<small lang="ko">'+(code.startsWith('SZX')?'선전 바오안공항':'인천국제공항')+'</small>';
+ return '<section class="boarding"><div class="airtop"><b>'+date+'</b><strong>深圳航空 · '+no+'</strong></div><div class="airbody"><div><strong>'+t+'</strong>'+a+airportKo(b)+'<small>'+b+'</small></div><div class="flyto">'+ic('plane',22)+'<small>'+duration+'</small></div><div><strong>'+u+'</strong>'+c+airportKo(d)+'<small>'+d+'</small></div></div>'+(small?btn('flight','往返航班 · 当地时间','plain'):'<p>'+(idx?'10:00 从民宿出门，预计 11:10–11:30 到 T1。预留退税、托运及安检时间，登机口以当日屏幕为准。':'出发建议 06:35 前到深圳机场。落地后先取箱子去盐仓（염창）民宿，再轻装去弘大（홍대）。')+'</p>'+actions(link(url,'班表来源')+btn('day:'+(idx?3:0),'当天行程')+(!idx?btn('arrival','落地到入住','btn accent'):'')))+'</section>'
 }
 function flights(){
  modal('深圳往返首尔','<p>起降时间均为当地时间，首尔快 1 小时。按机票和 12 月公开班表整理，实际航站楼、柜台与登机时间以航司通知为准。</p>'+aircard(0)+aircard(1)+actions(btn('air5:in','去程分步指引')+btn('air5:out','返程分步指引'))+actions(markAt('incheon','仁川机场地图')+link(U.routeairport0,'仁川机场官网')+btn('route:0','机场交通')+btn('gallery:sz:0','深圳机场实拍')+btn('gallery:incheon:0','仁川机场实拍')))
@@ -86,18 +87,18 @@ function etaBody(value){
  return '<div class="etarow"><span>铁路换地铁</span><b>'+etaClock(z+70)+'–'+etaClock(z+90)+'</b></div><div class="etarow"><span>普通出租车</span><b>'+etaClock(z+50)+'–'+etaClock(z+80)+'</b></div><small>'+(z+50<900?'可能早于 15:00 到，先向房东确认放箱地点。':z+90>1020?'晚到就缩短购物，先入住，别赶时间。':'预计已过 15:00，先去民宿放下行李。')+'</small>'+saveTime5(value)
 }
 function arrivalPlan(){
- modal('落地后先去放行李',aircard(0,true)+actions(btn('air5:in','按步骤去民宿','btn accent')+btn('myhome','给司机看地址'))+'<div class="etahead"><b>按原计划，约 15:50–16:55 到民宿</b><p>13:55 落地，入境、取箱和过海关较顺利时约 45–90 分钟，约 14:40–15:25 走到到达大厅。铁路到门口另留 70–90 分钟，已含找电梯、等车和末段步行。遇到降雪或排队请按两小时以上准备，到达较晚就减少购物。</p></div><div class="etabox"><label>按实际出海关时间重算（韩国时间）<input type="time" id="exittime" value="'+fClock(fState(0).exit||910)+'"></label><div id="etaoutput" aria-live="polite">'+etaBody(fClock(fState(0).exit||910))+'</div></div>'+route(0)+'<h3 class="spaced">箱子放好再出门</h3><p>按 15:00 后入住安排。爱彼迎同号房源列有行李寄存，提前放箱的时段、位置和收费仍需房东确认。若提前到且没确认，先在机场稍作休息。不要把行李留在门外。</p><p>16:30 后到民宿可省掉大创。若很晚，先在盐仓吃饭休息。</p>'+actions(btn('hostmsg','给房东的韩文','btn accent')+btn('stay','民宿实拍与入住')+btn('atlas:y','盐仓站地图')+link('https://www.airportrailroad.com/train/normal/introduce','机场铁路')))
+ modal('落地后先去放行李',aircard(0,true)+actions(btn('air5:in','按步骤去民宿','btn accent')+btn('myhome','给司机看地址'))+'<div class="etahead"><b>按原计划，约 15:50–16:55 到民宿</b><p>13:55 落地，入境、取箱和过海关较顺利时约 45–90 分钟，约 14:40–15:25 走到到达大厅。铁路到门口另留 70–90 分钟，已含找电梯、等车和末段步行。遇到降雪或排队请按两小时以上准备，到达较晚就减少购物。</p></div><div class="etabox"><label>按实际出海关时间重算（韩国时间）<input type="time" id="exittime" value="'+fClock(fState(0).exit||910)+'"></label><div id="etaoutput" aria-live="polite">'+etaBody(fClock(fState(0).exit||910))+'</div></div>'+route(0)+'<h3 class="spaced">箱子放好再出门</h3><p>按 15:00 后入住安排。爱彼迎同号房源列有行李寄存，提前放箱的时段、位置和收费仍需房东确认。若提前到且没确认，先在机场稍作休息。不要把行李留在门外。</p><p>16:30 后到民宿可省掉大创（다이소）。若很晚，先在盐仓（염창）吃饭休息。</p>'+actions(btn('hostmsg','给房东的韩文','btn accent')+btn('stay','民宿实拍与入住')+btn('atlas:y','盐仓站地图')+link('https://www.airportrailroad.com/train/normal/introduce','机场铁路')))
 }
 function hostMessage(){
  copyText=arrivalText;
  modal('发给房东','<p>两人预计 28 日 16:00–17:00 到，想确认 15:00 后能否自助入住、如果早到在哪里放行李及费用、两间卧室是否都有地暖、能否提前开暖气，以及哪一个出口有电梯。</p><p class="hostko" lang="ko">'+esc(arrivalText)+'</p>'+actions(btn('copycard',ic('copy',16)+' 复制韩文','btn accent')+link(U.room,'查看爱彼迎房源')+btn('arrival','到达时间估算'))+'<small>请在你的预订消息里发送，尚未代发。</small>')
 }
 function priorityStops(){
- return '<div class="prioritystops">'+[['stay','stay',1,'三晚住宿','盐仓 · Line9 Stay','15:00 起入住　先放行李'],['rrpage','rr',1,'必逛','RR 汉南旗舰店','29 日 17:50　预留 1 小时']].map(([a,k,j,s,n,t])=>btn(a,shot(k,j)+'<span class="staytag">'+ic(k==='stay'?'home':'heart',14)+s+'</span><span class="prioritytext"><b>'+n+'</b><small>'+t+'</small></span>','prioritytile')).join('')+'</div>'
+ return '<div class="prioritystops">'+[['stay','stay',1,'三晚住宿','盐仓 · Line9 Stay','15:00 起入住　先放行李'],['rrpage','rr',1,'必逛','RR 汉南旗舰店','29 日 17:50　预留 1 小时']].map(([a,k,j,s,n,t])=>btn(a,shot(k,j)+'<span class="staytag">'+ic(k==='stay'?'home':'heart',14)+s+'</span><span class="prioritytext"><b>'+n+'</b><small lang="ko">'+(k==='stay'?'염창역 인근 숙소':'레스트앤레크레이션 한남')+'</small><small>'+t+'</small></span>','prioritytile')).join('')+'</div>'
 }
 function rrPage(){
  const s=shops.find(g=>g.id==='rr');
- modal('RR · 汉南旗舰店','<div class="rrlead"><b>12 月 29 日 17:50–18:50　必逛</b><p>Rest & Recreation 汉南店每天 11:00–20:00 营业。先试长袖和鞋，再看配饰。18:50 出门，步行约 15–25 分钟去吃牛小肠。</p></div>'+story('rr',1,{skip:true})+'<div class="addr" lang="ko"><b>레스트앤레크레이션 한남 플래그십 스토어</b><br>서울 용산구 이태원로42길 56</div>'+actions(map('rr','门店地图')+btn('route:3','从现代百货出发')+link(U.shopweb5,'官网地址与时间'))+'<h3 class="spaced">店内试穿</h3>'+actions(btn('shop:rr','查看 RR 全部 '+catalog6.rr.length+' 个款色','btn accent')+btn('day:1','29 日路线'))+'<small>线上参考价可能与门店不同。若百货排队，16:40 先结账，保留 RR 的时间。</small>')
+ modal('RR · 汉南旗舰店','<div class="rrlead"><b>12 月 29 日 17:50–18:50　必逛</b><p>Rest & Recreation 汉南店每天 11:00–20:00 营业。先试长袖和鞋，再看配饰。18:50 出门，步行约 15–25 分钟去吃韩牛牛小肠（한우곱창）。</p></div>'+story('rr',1,{skip:true})+'<div class="addr" lang="ko"><b>레스트앤레크레이션 한남 플래그십 스토어</b><br>서울 용산구 이태원로42길 56</div>'+actions(map('rr','门店地图')+btn('route:3','从现代百货出发')+link(U.shopweb5,'官网地址与时间'))+'<h3 class="spaced">店内试穿</h3>'+actions(btn('shop:rr','查看 RR 全部 '+catalog6.rr.length+' 个款色','btn accent')+btn('day:1','29 日路线'))+'<small>线上参考价可能与门店不同。若百货排队，16:40 先结账，保留 RR 的时间。</small>')
 }
 function essentials(cmd){
  let [k,v]=cmd.split(':');

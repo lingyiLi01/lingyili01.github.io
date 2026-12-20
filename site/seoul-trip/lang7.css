@@ -1,0 +1,43 @@
+.ko7,.sku7 [lang],.toilets7 [lang]{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}
+small.ko7,.row6 .item6 small.ko7,.s6detail .sku7 small.ko7,#sheet .ko7,.indexday6 .grow small.ko7,.dishtext6 small.ko7{display:block;margin:3px 0 0;font-size:13px;padding:0;line-height:1.4;background:transparent;color:#4c5866;font-weight:460;white-space:normal}
+.days6 .ko7{font-size:11px;margin:1px 0 0;line-height:1.24;color:inherit;opacity:.95}
+.row6>.item6 small.ko7,.indexday6 .grow small.ko7{font-size:12px}.row6>small,.row6>svg{flex:none}
+#viewtitle .ko7{color:inherit;font-size:12px}
+#sheet .copy7,#sheet .via7,.wc7,.ask7,.worth7,.worth7 span,.wc7 strong,.brand7{display:flex;align-items:center;gap:10px;line-height:1.45;justify-content:space-between}
+.names7,.route7,.sku7{margin:10px 0 17px}
+#sheet .copy7,#sheet .via7{font-size:14px;text-align:left;color:var(--ink6);padding:10px 12px;background:var(--wash6);border:0;border-left:2px solid var(--tone);width:100%;margin:3px 0;min-height:46px;font-weight:620}
+#sheet .copy7 span,#sheet .via7 span{flex:1;min-width:0;overflow-wrap:anywhere}
+#sheet .copy7 svg,#sheet .via7 svg,#sheet .via7 b{color:var(--tone);flex:none}
+#sheet .copy7 .ko7,#sheet .via7 .ko7,#sheet .sku7 .ko7,#sheet .toilets7 .ko7{font-size:15px;color:var(--ink6);font-weight:500}
+#sheet .signs7{padding:10px 2px;border-block:1px solid var(--hair6);margin:15px 0}
+#sheet .signs7 summary{cursor:pointer;padding:4px;color:var(--tone);font-size:14px}
+.wc7{width:100%;background:var(--tint6);min-height:46px;padding:8px 11px;color:var(--tone);gap:6px;margin:9px 0;border-radius:6px;font-size:14px}
+.wc7 strong{gap:3px;margin-left:auto;font-weight:600;font-size:13px}.wc7 span{font-size:13px}
+.ask7{margin:0;position:sticky;top:0;background:var(--wash6);padding:8px;border-radius:8px;z-index:1;flex-wrap:wrap}
+.ask7 .btn{flex:1;white-space:nowrap;padding-inline:7px;font-size:14px;min-height:44px}
+.toilets7 article{border-top:1px solid var(--tone);padding:18px 0 25px}
+#sheet .toilets7 article h3{margin:3px 0}#sheet .toilets7 article>small:first-child{color:var(--tone);font-weight:600}
+#sheet .toilets7 p{font-size:14px;margin:10px 0;line-height:1.6}
+#sheet .toilets7 article p .ko7{font-size:13px}
+.toilets7 p[lang]{background:var(--tint6);padding:8px 12px;color:var(--tone)}
+#app .worth7{width:100%;padding:9px 12px;background:var(--s6faint);min-height:45px;color:var(--s6tone);font-size:14px;margin:1px 0 12px;border-radius:6px}
+#app .worth7 span{font-size:13px;gap:3px}
+.brand7{font-size:12px;color:var(--s6muted);margin:5px 0 -6px}
+.brand7 .ko7{color:inherit;margin:0}
+.s6tile{display:flex;flex-direction:column;align-items:stretch}.s6tile .s6open{flex:1;display:flex;flex-direction:column}
+.s6 .s6tile .inlineprice7{display:block;text-align:center;padding:8px 4px;min-height:40px;font-size:13px;color:var(--tone);width:100%;background:var(--s6faint);margin:7px 0 0;font-weight:650;border-radius:5px}
+.s6 .s6open .ko7{display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical;font-size:12px;line-height:1.43;margin:4px 0 6px}.s6 .s6tile .s6open .price{margin-top:auto}
+.s6 .s6open>small:last-child,.s6 .s6label>small:last-child{font-size:11.5px;color:#605e58}
+.s6 .inlineprice7.worth,.benefit7{color:#156551}
+#sheet .sku7{padding:11px 13px;background:var(--wash6);border-left:2px solid var(--tone);overflow-wrap:anywhere}
+#sheet .sku7>*{margin:2px 0;display:block}
+#sheet .sku7 b{font-size:15px;letter-spacing:.04em}
+.show7>img{width:100%;height:min(32vh,255px);object-fit:contain;background:#fff;margin-bottom:15px}
+.show7>div[lang]{font-size:24px;font-weight:680}#sheet .show7 .ko7{font-size:21px;font-weight:640}
+.cmp5row>img,.cmp5pic>img{width:64px;height:65px;object-fit:contain;background:#fff;flex:none;border-radius:6px}
+.cmp5row .grow{min-width:0;overflow-wrap:anywhere;text-align:left}
+.both7,.cmp5meta{display:block;margin-top:5px;line-height:1.6}.cmp5meta{font-weight:600}
+.zero7{background:var(--wash6);margin:18px 0;padding:15px;font-size:15px}
+.cmp5 .cmp5save{display:flex;gap:6px;flex-wrap:wrap}
+.cmp5 .cmp5save .btn{min-height:42px;font-size:13px;padding:8px;white-space:nowrap;flex:1}
+@media(max-width:360px){.wc7,.wc7 strong,#app .worth7,#app .worth7 span{font-size:12px}.wc7,#app .worth7{padding-inline:7px;gap:4px}.cmp5 .cmp5save .btn{padding:6px}.s6 .s6opts{flex-wrap:wrap}}

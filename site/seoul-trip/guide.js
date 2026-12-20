@@ -57,7 +57,7 @@ function showStop(d,j,other=false){
  if(price)reserve='<p class="amount">两人约 '+pair(price)+'</p>';
  let nav=target&&k!=='wonton'&&k!=='szbreak'?btn('atlas:'+target,ic('pin',15)+' 地图','btn mapbtn'):'';
  if(k==='arex'&&d===3)nav=btn('atlas:gimpo','金浦换乘地图','btn mapbtn');
- modal(eventTitle,'<strong class="copper">12 月 '+(28+d)+' 日　'+t+'</strong>'+lead+story(k,0,{tight:true,skip:d===3&&i===1})+'<p>'+des+'</p>'+reserve+actions(fExtra(d,i)+nav+act)+(tab==='trip'?'':btn('jumpday:'+d+':'+i,'回到这段行程','plain')))
+ modal(eventTitle,'<strong class="copper">12 月 '+(28+d)+' 日　'+t+'</strong>'+lead+namesBlock7(d,i,k)+story(k,0,{tight:true,skip:d===3&&i===1})+'<p>'+des+'</p>'+reserve+signs7(des)+actions(fExtra(d,i)+nav+act)+(tab==='trip'?'':btn('jumpday:'+d+':'+i,'回到这段行程','plain')))
 }
 function guideAction(cmd){
  const [op,x,y]=cmd.split(':'),d=+x,j=+y;

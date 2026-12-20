@@ -24,6 +24,7 @@ const shelf6=(()=>{
    gBy[k]=g;
    const original=g.items.map((p,i)=>{
     const id=k+'-'+i,sku=code(p[3]),image='buy/'+id+'.webp',x={id,p,g,i,image,sku,legacy:true};
+    if(!['oy','mu','rr'].includes(k))Object.assign(x,productNames7[k]?.[i]||{});
     if(sku)aliases.set(sku,x);
     aliases.set(p[3],x);index.set(id,x);return x
    });
@@ -35,6 +36,7 @@ const shelf6=(()=>{
     const p=base?.p||[],old=Number(r.old)||0,pr=+r.price>0?+r.price:p[1]??null;
     const x={id,p,g,i:base?.i??(g.items.length+rows.length),sku,legacy:!!base,ko:r.ko||'',rank:r.rank||null,
      image:imageOK(r.local)?r.local:imageOK(r.image)?r.image:base?.image,fallback:imageOK(r.local)?r.image:base?.image,coupon:!!r.coupon,category:r.category||""};
+    Object.assign(x,productNames7[k]?.[r.rank-1]||{});
     p[0]=r.name||p[0]||r.ko;p[1]=pr;p[2]=r.note||p[2]||'';p[3]=r.url||p[3]||'';p[4]=old>pr?old:base?.p[4]||0;
     index.set(id,x);rows.push(x);matched.add(id)
    }
@@ -66,11 +68,11 @@ const shelf6=(()=>{
  }
  function keep(x){
   if(x.legacy)return;
-  if(state.hearts[x.id]||m()[x.id]||state.bought[x.id])state.shelf6[x.id]={k:x.g.id,p:x.p,image:x.image,fallback:x.fallback,ko:x.ko,sku:x.sku};
+  if(state.hearts[x.id]||m()[x.id]||state.bought[x.id])state.shelf6[x.id]={k:x.g.id,p:x.p,image:x.image,fallback:x.fallback,ko:x.ko,sku:x.sku,original:x.original,model:x.model,translated:x.translated};
   else delete state.shelf6[x.id]
  }
  function source(k){
-  if(k==='rr')return '按官网陈列顺序，含不同配色。序号仅用于查找，不能推断销量。官网与汉南店的折扣、库存可能不同。';
+  if(k==='rr')return '按官网陈列顺序，含不同配色。韩文为检索译名，请用英文原名和款号核对。序号仅用于查找，不能推断销量。官网与汉南店的折扣、库存可能不同。';
   if(k==='mu')return 'MUSINSA 美妆 11 月综合榜全 10 款。价格取自官网商品或分类页面，弘大门店库存和套装内容请现场确认。';
   if(k==='oy')return '韩国线上彩妆销售榜。价格可能含活动折扣或优惠券，弘大店的库存和到手价以现场为准。';
   return gBy[k].info
@@ -81,22 +83,21 @@ const shelf6=(()=>{
  }
  function pick(k){
   const x=lists[k],key=q.trim().toLowerCase().split(/\s+/);
-  return x.filter(v=>(filter==='sale'?discount(v):filter==='cap'?cost(v)!=null&&cost(v)<=500*rate:filter==='heart'?state.hearts[v.id]:true)
-   &&(!q.trim()||key.every(t=>[v.p[0],v.p[2],v.ko,v.sku,v.g.name,v.category].join(' ').toLowerCase().includes(t))))
+  return x.filter(v=>(q.trim()||filter==='heart'||!['tao','equal'].includes(cmpSeoul.status(v.id).key))&&(filter==='sale'?discount(v):filter==='cap'?cost(v)!=null&&cost(v)<=500*rate:filter==='heart'?state.hearts[v.id]:true)
+   &&(!q.trim()||key.every(t=>[v.p[0],v.p[2],v.ko,v.original,v.model,v.sku,v.g.name,v.category].join(' ').toLowerCase().includes(t))))
  }
  function fav(x,wide=false){
   const on=state.hearts[x.id];
   return btn((wide?'want:':'like:')+x.id,ic('heart',wide?18:20)+(wide?(on?'已收藏':'加入心愿单'):''),(wide?'s6save':'s6like')+(on?' is-on':''),(on?'移出心愿单 ':'加入心愿单 ')+x.p[0])
  }
  function tile(x){
-  const off=discount(x)?Math.round(100*(1-x.p[1]/x.p[4])):0;
-  const flag=x.rank?String(x.rank).padStart(2,'0')+(x.g.id==='rr'?' 号':''):'';
-  return '<article class="s6tile">'+btn('product:'+x.id,'<span class="s6shot">'+photo(x)+(flag?'<b class="s6number">'+esc(flag)+'</b>':'')+(off?'<span class="s6off">省 '+off+'%</span>':'')+'</span><strong>'+esc(x.p[0])+'</strong>'+money(cost(x))+(compareNet(x.id)!=null?'<small>个人到手价</small>':''),'s6open')+fav(x)+'</article>'
+  const r=cmpSeoul.status(x.id),flag=x.rank?String(x.rank).padStart(2,'0')+(x.g.id==='rr'?' 号':''):'';
+  return '<article class="s6tile">'+btn('product:'+x.id,'<span class="s6shot">'+photo(x)+(flag?'<b class="s6number">'+esc(flag)+'</b>':'')+(r.key==='worth'?'<span class="s6off">韩国省 '+r.pct+'%</span>':'')+'</span><strong>'+esc(x.p[0])+'</strong>'+koLine7(x.ko)+money(cost(x))+'<small>'+priceSource7(x)+'</small>','s6open')+fav(x)+btn('cmp:one:'+x.id,r.label==='待核价'?'比价　↗':r.label,'inlineprice7 '+r.key)+'</article>'
  }
  function heading(k){
   const subkey=parent(k);
-  const title=(sub[subkey]?'行程精选':titles[k])+ ' · '+(filter||q.trim()?pool.length+' / ':'')+lists[k].length+(k==='rr'?' 个款色':' 款');
-  return '<div class="s6caption">'+btn('s6info:'+k,esc(title)+' <span>ⓘ</span>','s6how','查看选品与价格说明，'+title)+btn('deal:'+gBy[k].deal,ic('ticket',16)+' 优惠','s6promo')+'</div>'
+  const title=(sub[subkey]?'店内查款':titles[k])+ ' · '+(filter||q.trim()||pool.length!==lists[k].length?pool.length+' / ':'')+lists[k].length+(k==='rr'?' 个款色':' 款');
+  return '<div class="brand7">'+koLine7(shopKoNames7[subkey])+(subkey==='rr'?'含韩文检索译名':'')+'</div><div class="s6caption">'+btn('s6info:'+k,esc(title)+' <span>ⓘ</span>','s6how','查看选品与价格说明，'+title)+btn('deal:'+gBy[k].deal,ic('ticket',16)+' 优惠','s6promo')+'</div>'
  }
  function appendButton(){
   return pool.length>limit?btn('s6more','继续浏览 · 还有 '+(pool.length-limit)+' 款','s6more'):''
@@ -125,22 +126,22 @@ const shelf6=(()=>{
   last=k;
   const shortcuts=first.map((a,i)=>btn('shop:'+a,navNames[i],'s6tab'+(p===a?' current':''))).join('');
   const subtitle=sub[p]?'<div class="s6subs">'+sub[p].map(a=>btn('shop:'+a,titles[a],'s6sub'+(k===a?' current':''))).join('')+'</div>':'';
-  const filters=[['','全部'],['cap','¥500 内'],['sale','有折扣'],['heart','已收藏']].filter(([a])=>a!=='sale'||lists[k].some(discount));
+  const filters=[['','全部'],['cap','¥500 内'],['sale','网页折扣'],['heart','已收藏']].filter(([a])=>a!=='sale'||lists[k].some(discount));
   const search='<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>';
   const suggestions=k==='oy'?Array.from(new Set(lists[k].map(x=>x.category).filter(Boolean))):k==='rr'?['羽绒','长袖','开衫','鞋','短靴','夹克','帽','裤','包','手套']:[];
   const hints=suggestions.length?'<div class="s6hints" aria-label="常搜品类">'+suggestions.map(t=>btn('s6hint:'+t,esc(t),'s6sub')).join('')+'</div>':'';
   if(typeof requestAnimationFrame!=='undefined')requestAnimationFrame(observe);
-  return '<section class="s6 s6-'+k+'"><header class="s6head"><h1>逛店手册</h1>'+btn('wish',ic('heart',18)+' 心愿单 <b id="s6n">'+wishSize()+'</b>','s6goto')+'</header><nav aria-label="选择店铺" class="s6nav">'+shortcuts+'</nav>'+subtitle+
+  return '<section class="s6 s6-'+k+'"><header class="s6head"><h1>逛店手册</h1>'+btn('wish',ic('heart',18)+' 心愿单 <b id="s6n">'+wishSize()+'</b>','s6goto')+'</header>'+btn('cmp:all','<b>韩国值得买　'+cmpSeoul.worthCount()+' 款</b><span>淘宝与门店比价 '+ic('next6',14)+'</span>','worth7')+'<nav aria-label="选择店铺" class="s6nav">'+shortcuts+'</nav>'+subtitle+
    '<div class="s6filters">'+filters.map(([a,n])=>btn('s6filter:'+a,n,'s6filter'+(filter===a?' current':''))).join('')+btn('s6find',openSearch?ic('close',20):search,'s6find',openSearch?'关闭搜索':'搜索本店商品')+'</div>'+
    (openSearch?'<input type="search" placeholder="搜本店名称、货号或颜色" id="s6query" aria-label="搜索本店" maxlength="90" enterkeyhint="search" value="'+esc(q)+'">'+hints:'')+
-   '<div id="s6results">'+results()+'</div><footer>'+btn('cmp:all','40 款中韩比价','plain')+btn('s6top','回到顶部 ↑','plain')+'</footer></section>'
+   '<div id="s6results">'+results()+'</div><footer>'+btn('cmp:all','淘宝与门店比价','plain')+btn('s6top','回到顶部 ↑','plain')+'</footer></section>'
  }
  function info(k){
   const g=gBy[k],num=sources[k].length;
   modal(esc(g.name),'<div class="s6detail"><h3>'+esc(g.brand)+'</h3><p>'+rich(source(k))+'</p>'+
    (num?'<small>收录官网 '+num+' 条'+(lists[k].length>num?'，另附原精选 '+(lists[k].length-num)+' 款':'')+'。榜单和标价会变化。</small>':'')+
    '<small>12 月 20 日整理，参考汇率 ¥1 ≈ ₩'+fmt(rate)+'。预算筛选按单件 '+yuan(500)+' 计算，已记录的到手价优先。</small>'+
-   actions(btn('deal:'+g.deal,'查看优惠')+btn('cmp:all','40 款中韩比价')+btn('budget','调整汇率')+link(g.url,'查看来源 ↗'))+'</div>')
+   actions(btn('deal:'+g.deal,'查看优惠')+btn('cmp:all','淘宝与门店比价')+btn('budget','调整汇率')+link(g.url,'查看来源 ↗'))+'</div>')
  }
  function detail(x){
   const [name,pr,desc,url,old]=x.p,k=x.g.id;
@@ -148,9 +149,10 @@ const shelf6=(()=>{
   const arrow=n=>i+n>=0&&i+n<list.length&&i>=0?btn('product:'+list[i+n].id,ic('arrow',21),'s6step '+(n<0?'s6prev':''),n<0?'上一款':'下一款'):'<span></span>';
   const label=x.archive?'旧收藏':rankText(x);
   modal(esc(x.g.name)+(label?' · '+esc(label):''),'<div class="s6detail"><div class="s6main">'+photo(x,true)+'</div><div class="s6pager">'+arrow(-1)+fav(x,true)+arrow(1)+'</div>'+
-   '<h3>'+esc(name)+'</h3><div>'+(pr==null?money(null):price5(x.id,pr))+(discount(x)?' <del>'+money(old)+'</del>':'')+'</div>'+
-   (x.ko?'<small lang="ko">'+esc(x.ko)+'</small>':'')+(desc?'<p>'+rich(desc)+'</p>':'')+
-   actions((x.sku?btn('s6sku:'+x.id,ic('copy',15)+' '+esc(x.sku),'btn','复制商品编号 '+x.sku):'')+btn('deal:'+x.g.deal,'优惠条件')+(x.legacy?compareBtn(x.id):''))+
+   '<h3>'+esc(name)+'</h3>'+skuText7(x)+'<div>'+money(cost(x))+' <small>'+priceSource7(x)+'</small></div>'+
+   actions(btn('ko7sku:'+x.id,'给店员看','btn accent')+compareBtn(x.id))+
+   (desc?'<p>'+rich(desc)+'</p>':'')+
+   actions((x.sku?btn('s6sku:'+x.id,ic('copy',15)+' '+esc(x.sku),'btn','复制商品编号 '+x.sku):'')+btn('deal:'+x.g.deal,'优惠条件'))+
    '<label>个人备注<textarea maxlength="300" rows="2" id="s6memo" placeholder="尺码、色号或想试的款式">'+esc(m()[x.id]||'')+'</textarea></label>'+
    actions(btn('s6note:'+x.id,'保存备注','btn accent')+btn('wish','查看心愿单'))+
    '<small>'+(k==='rr'?'按官网陈列顺序，序号不代表销量。':'')+'网页标价可能含券。价格、赠品和库存请在门店确认。</small>'+
@@ -162,9 +164,9 @@ const shelf6=(()=>{
   const img=own?ownImage(x.img):photo(x);
   return '<article class="s6entry'+(bought?' bought':'')+'"><div class="s6row">'+
    btn(own?(x.img?'myphoto:':'editwish:')+id:'product:'+id,img,'s6thumb',name)+
-   btn((own?'editwish:':'product:')+id,'<small>'+esc(store)+'</small><strong>'+esc(name)+'</strong>'+money(total),'s6label')+'</div>'+
+   btn((own?'editwish:':'product:')+id,'<small>'+esc(store)+'</small><strong>'+esc(name)+'</strong>'+(own?'':koLine7(x.ko))+money(total)+(own?'':'<small>'+priceSource7(x)+'</small>'),'s6label')+'</div>'+
    (note?'<p>'+esc(note)+'</p>':'')+'<div class="s6opts">'+boughtBtn(id)+
-   (own?btn('editwish:'+id,'编辑','plain')+btn('removewish:'+id,'删除','plain'):btn('product:'+id,'备注','plain')+btn('like:'+id,'移除','plain'))+'</div></article>'
+   (own?btn('editwish:'+id,'编辑','plain')+btn('removewish:'+id,'删除','plain'):btn('cmp:one:'+id,cmpSeoul.status(id).label==='待核价'?'比价':cmpSeoul.status(id).label,'plain')+btn('product:'+id,'备注','plain')+btn('like:'+id,'移除','plain'))+'</div></article>'
  }
  function basket(){
   const all=picklist(),n=wishSize(),got=[...all,...state.personal].filter(x=>state.bought[x.id]).length;
@@ -214,13 +216,13 @@ const shelf6=(()=>{
   else if(c==='copywish'){
    const rows=['首尔购物心愿单'],plus=(id,n,v,d)=>rows.push((state.bought[id]?'☑ ':'☐ ')+n+'　'+(v==null?'价格待定':'₩'+fmt(v,0)+' ≈ ¥'+fmt(v/rate))+'　'+d);
    for(const a of state.personal)plus(a.id,a.name+' × '+a.qty,a.unit==null?null:a.unit*a.qty,[a.shop,a.note].filter(Boolean).join(' · '));
-   for(const a of picklist())plus(a.id,a.p[0],cost(a),[a.g.name,a.sku,m()[a.id]].filter(Boolean).join(' · '));
+   for(const a of picklist())plus(a.id,[a.p[0],a.ko,a.model].filter(Boolean).join(' / '),cost(a),[a.g.name,a.sku,m()[a.id]].filter(Boolean).join(' · '));
    copy([...rows,'已定价合计 ₩'+fmt(wishes(),0)+' ≈ ¥'+fmt(wishes()/rate)].join('\n'))
   }
   else return false;
   return true
  }
- return {install,page,act}
+ return {install,page,act,items:index}
 })();
 function installShop6(){shelf6.install()}
 function shop6(){return shelf6.page()}

@@ -1,0 +1,49 @@
+/* Two rows wrap around one hand-drawn river. All route labels are selectable controls. */
+.mp7{container-type:inline-size;isolation:isolate;position:relative;border-block:1px solid var(--tone);background:var(--wash6);line-height:1.3;color:var(--ink6);font-variant-numeric:tabular-nums;overflow:hidden}
+.mp7 button{display:flex;align-items:center;justify-content:center;min-width:0;max-width:100%;text-align:center;border:0;padding:0;color:inherit;overflow-wrap:anywhere}
+.mp7 button:focus-visible{outline-offset:-2px;outline:2px solid var(--tone)}
+.mp7 button:active{filter:none;background-color:var(--tint6)}
+.mp7 [lang=ko]{font:500 12px/1.36 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;letter-spacing:-.035em;word-break:keep-all}
+.mp7 .mp7-end{width:100%;display:grid;grid-template-columns:16px max-content 1fr max-content;gap:6px;min-height:41px;padding:5px 9px;font-size:12px;font-weight:610;background:var(--tint6);color:var(--tone);text-align:left}
+.mp7-end>time{font-weight:780;font-size:13px}
+.mp7-end>span{color:var(--ink6);line-height:1.32}
+.mp7-end>span [lang=ko]{display:inline-block}
+.mp7-end b{font-weight:690}
+.mp7 .mp7-field{position:relative;isolation:isolate;background:linear-gradient(74deg,#fffdf5ab,transparent 45%,#fffdf5b3);padding:7px 0}
+.mp7-field:before{content:"";position:absolute;inset:0;z-index:-1;background-image:repeating-linear-gradient(-23deg,transparent 0 17px,#ae9d7436 18px 18.75px,transparent 19px 35px),repeating-linear-gradient(67deg,transparent 0 12px,#94825d25 13px 13.7px,transparent 14px 29px);opacity:.56}
+.mp7-row{display:grid;grid-template-columns:33% 34% 33%;align-items:center;justify-items:center}
+.mp7-row .mp7-stop,.mp7-row .mp7-link{width:100%;flex-direction:column;line-height:1.32}
+.mp7-row .mp7-stop{position:relative;gap:1px;padding:1px 0}
+.mp7-drawing{display:block;width:69%;max-width:96px;aspect-ratio:1;position:relative}
+.mp7-drawing>span{display:block;position:absolute;inset:0;background:url("souvenirs.webp") no-repeat;background-size:400% 400%;mix-blend-mode:multiply}
+.mp7-drawing i{position:absolute;left:-7px;bottom:0;background:var(--tone);color:#fff;font:italic 700 14px/20px Georgia,serif;width:22px;min-height:22px;border:1px solid white;border-radius:100%;transform:rotate(-6deg)}
+.mp7-stop time{font-size:13px;margin-top:2px;color:var(--tone);font-weight:770}
+.mp7-stop strong{font-size:14px;letter-spacing:-.025em;font-weight:740}
+.mp7-stop [lang=ko]{color:#484d4e;max-width:100%;overflow-wrap:anywhere}
+.mp7-row .mp7-link{font-size:12px;color:var(--tone);padding:4px 0;gap:2px}
+.mp7-link>strong,.mp7-cross strong{font-weight:740}
+.mp7-link>span{color:#434846;line-height:1.4}
+.mp7-link b,.mp7-cross b{font-size:12.5px;font-weight:735}
+.mp7-link .mp7-path{width:96%;height:21px;display:block}
+.mp7-ln{background:#896e29;display:inline-flex;align-items:center;justify-content:center;vertical-align:.5px;width:16px;height:16px;font:bold 12px/1 Arial,sans-serif;color:white;border-radius:50%}
+.mp7-l5{background:#764897}.mp7-l6{background:#9b531a}
+.mp7 .mp7-river{isolation:isolate;position:relative;display:flex;align-items:center;justify-content:center;min-height:64px;padding:5px 0}
+.mp7-water{position:absolute;inset:0;z-index:-1;color:var(--tone);width:100%;height:100%;overflow:visible}
+.mp7 .mp7-cross{flex-direction:column;gap:3px;padding:6px 9px;min-height:46px;max-width:76%;border:1px solid var(--tone);border-radius:5px;background:#fffdf6;box-shadow:2px 2px var(--tint6)}
+.mp7-cross>span{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--tone);font-size:13px}
+.mp7-cross small{color:var(--ink6);font-size:12px;line-height:1.32}
+.mp7 .mp7-key{display:block;background:var(--paper6);text-align:center;padding:5px 0;font-size:11.5px;color:#5f615d;letter-spacing:.015em}
+@container (max-width:318px){
+ .mp7 .mp7-end{padding-inline:5px;gap:4px;font-size:11.5px}
+ .mp7-end>time,.mp7-cross>span{font-size:12px}
+ .mp7 .mp7-cross{padding-inline:5px}
+ .mp7 .mp7-stop strong{font-size:13px}
+ .mp7 [lang=ko]{font-size:11.5px}
+ .mp7-row .mp7-link,.mp7 .mp7-key{font-size:11.5px}
+ .mp7-link b,.mp7-cross b{font-size:12px}
+}
+@container (min-width:370px){
+ .mp7 .mp7-end,.mp7-row .mp7-link,.mp7-cross small,.mp7 [lang=ko]{font-size:13px}
+ .mp7 .mp7-cross{min-height:52px}
+ .mp7 .mp7-stop strong{font-size:15px}
+}

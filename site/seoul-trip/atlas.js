@@ -25,12 +25,24 @@ function navLink(url,label,cls='atlas-link'){
  return '<a class="'+cls+'" href="'+esc(url)+'" target="_self" rel="noreferrer">'+esc(label)+'</a>';
 }
 function adjacent(k){return mapZones.find(a=>a[0]===k)||mapZones.find(a=>a.includes(k))||[k]}
+// Short sign names keep both lines legible on the moving map. Full names stay in the address panel.
+const pinText7={
+ wcR2:'R2 화장실',wcR3:'R3 화장실',wcLine2:'홍대입구역 화장실',
+ yout:'염창역',yback:'염창역',hin:'홍대입구역',hout:'홍대입구역',
+ bean:'콩부자',roll:'김가네',rice:'보승회관',incheon:'인천공항 T1',airportFood:'나드리회관',arex:'인천공항1터미널역',
+ oy:'올리브영',mu:'무신사 뷰티',da:'다이소',pork:'누리마을감자탕',
+ celery:'능동미나리',coffee:'카멜커피',rr:'레스트앤레크레이션',chicken:'고래삼계탕',care:'셀로디피부과',porridge:'본죽&비빔밥'
+};
+function pinKo7(k){return pinText7[k]||stops[k][3]}
+function pinPair7(k){
+ return esc(stops[k][0])+'<small lang="ko" style="color:inherit;font-size:12px;line-height:1.35;margin:2px 0 0">'+esc(pinKo7(k))+'</small>'
+}
 function atlasPopup(key,day=didx,overview=false){
  if(!stops[key])return toast('请在行程中选择地点');
  if(!dayKeys[day]?.includes(key))day=dayKeys.findIndex(a=>a.includes(key));
  if(day<0)day=0;
  let [title,lat,lon,name,addr,tip]=stops[key];
- let list=dayKeys[day],shown=overview?list:adjacent(key);
+ let list=key.startsWith('wc')&&!overview?adjacent(key):dayKeys[day],shown=overview?list:adjacent(key);
  if(mapWatch)mapWatch.disconnect();
  atlas={key,day,overview,z:zoomFor[key]||16,shift:[0,0],keys:shown,layout:null};
  const mapBody='<div class="routeswitch">'+btn('mapview:near','看周边',!overview?'selected':'')+
@@ -40,14 +52,14 @@ function atlasPopup(key,day=didx,overview=false){
  '<div class="atlasplot"><div class="raster"></div><div class="pins"></div></div>'+
  '<div class="compass">北</div><div class="mapdials">'+btn('mzoom:1','＋','','放大地图')+btn('mzoom:-1','−','','缩小地图')+btn('mapview:reset',ic('pin',18),'','地图复位')+'</div>'+
  '<span id="barScale"></span><a class="attrib" href="https://www.openstreetmap.org/copyright" target="_self">© OpenStreetMap 贡献者</a></div>'+
- '<div class="pinstrip">'+list.map(a=>btn('jump:'+a,stops[a][0],a===key?'here':'')).join('')+'</div>';
+ '<div class="pinstrip">'+list.map(a=>btn('jump:'+a,pinPair7(a),a===key?'here':'')).join('')+'</div>';
  copyText=name+'\n'+addr;
  modal(title,'<div class="mapsheet">'+mapBody+
  '<div class="placeinfo">'+navChoices(key,true)+'<span id="distance5">'+btn('distance5:'+key,'定位一次，估算直线距离','plain')+'</span>'+(key==='y'?btn('myhome','民宿门牌与司机卡','btn accent'):'')+'<p>'+esc(tip)+'</p><div class="addr" lang="ko"><b>'+esc(name)+'</b><br>'+esc(addr)+'</div>'+
  '<div class="copyrow">'+btn('mapcopy:name',ic('copy',15)+' 复制店名或站名')+btn('mapcopy:address',ic('copy',15)+' 复制地址')+'</div>'+
  '<div class="navlabel">用其他地图打开</div><div class="navlist">'+navURL(key).map(([l,u])=>navLink(u,l)).join('')+'</div>'+
  '<small>若外部地图打不开，请复制上方韩文到手机地图搜索。方位图显示地点的相对位置，不代表实际步行路线。</small>'+
- mapStory(key)+'<details><summary>经纬度及同区地点</summary><div class="coord">'+lat+', '+lon+btn('mapcopy:coord','复制坐标','plain')+'</div>'+adjacent(key).filter(k=>k!==key).map(k=>{let m=separation(key,k);return btn('jump:'+k,esc(stops[k][0])+'<span>'+(m>1000?'直线 '+(m/1000).toFixed(1)+' 公里':m>0?'直线约 '+m+' 米':'同一建筑')+'</span>','otherPlace')}).join('')+'</details>'+
+ mapStory(key)+'<details><summary>经纬度及同区地点</summary><div class="coord">'+lat+', '+lon+btn('mapcopy:coord','复制坐标','plain')+'</div>'+adjacent(key).filter(k=>k!==key).map(k=>{let m=separation(key,k);return btn('jump:'+k,'<div style="text-align:left;padding:7px 0">'+pinPair7(k)+'</div><span>'+(m>1000?'直线 '+(m/1000).toFixed(1)+' 公里':m>0?'直线约 '+m+' 米':'同一建筑')+'</span>','otherPlace')}).join('')+'</details>'+
  '</div></div>');
  let box=$('#atlas'),row=sheet.querySelector('.pinstrip');
  if(!box||!row)return;
@@ -80,11 +92,12 @@ function drawAtlas(){
  let bounded=(x,y,width,height)=>x>2&&x+width<w-2&&y>2&&y+height<h-20&&!(x+width>w-48&&y<144)&&!(x<45&&y<43)&&!slots.some(([l,t,r,b])=>x<r&&x+width>l&&y<b&&y+height>t);
  for(let p of points)slots.push([p.x-9,p.y-(p.key===k?31:9),p.x+9,p.y+10]);
  for(let {key,x,y} of points){
-  let active=key===k,label=stops[key][0],width=Math.max(47,[...label].reduce((sum,c)=>sum+(c.charCodeAt(0)>127?13:8),16)),height=23;
-  let options=[[x-width/2,y+13],[x-width/2,y-(active?59:37)],[x+14,y-12],[x-width-14,y-12],[x-width-12,y+10],[x+12,y+10]];
+  let active=key===k,label=stops[key][0],ko=pinKo7(key),height=37;
+  let width=Math.max(47,...[label,ko].map(t=>[...t].reduce((sum,c)=>sum+(c.charCodeAt(0)>127?13:8),14)));
+  let options=[[x-width/2,y+13],[x-width/2,y-height-(active?35:14)],[x+14,y-12],[x-width-14,y-12],[x-width-12,y+10],[x+12,y+10]];
   let loc=options.find(([l,t])=>bounded(l,t,width,height));
-  tags.push('<button class="pinpoint '+(active?'focus':'')+'" aria-label="'+esc(label)+'" style="left:'+x+'px;top:'+y+'px" data-cmd="jump:'+key+'">'+(active?ic('pin',31):'')+'</button>');
-  if(loc){let [l,t]=loc;slots.push([l-3,t-2,l+width+3,t+height+2]);tags.push('<button class="pinlabel '+(active?'thispin':'')+'" data-cmd="jump:'+key+'" style="left:'+l+'px;top:'+t+'px;width:'+width+'px">'+esc(label)+'</button>')}
+  tags.push('<button class="pinpoint '+(active?'focus':'')+'" aria-label="'+esc(label+' · '+ko)+'" style="left:'+x+'px;top:'+y+'px" data-cmd="jump:'+key+'">'+(active?ic('pin',31):'')+'</button>');
+  if(loc){let [l,t]=loc;slots.push([l-3,t-2,l+width+3,t+height+2]);tags.push('<button class="pinlabel '+(active?'thispin':'')+'" data-cmd="jump:'+key+'" style="left:'+l+'px;top:'+t+'px;width:'+width+'px;height:'+height+'px;line-height:1.15;padding:2px 0">'+esc(label)+'<span lang="ko" style="font-size:11px">'+esc(ko)+'</span></button>')}
  }
  const ring=Math.max(28,unit/ratio);
  let circles='<svg class="localrings" aria-hidden="true" width="100%" height="100%">'+[1,2,3,4,5,6].map((d,i)=>'<circle fill="none" stroke="#6da3ab" stroke-opacity="'+(i===0?'.48':'.23')+'" stroke-dasharray="4 4" cx="'+cx+'" cy="'+cy+'" r="'+(d*ring)+'"/>').join('')+

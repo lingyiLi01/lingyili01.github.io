@@ -1,7 +1,7 @@
 'use strict';
 const tripOrigin='https://lingyili01.github.io/seoul-trip/';
 const tripEntries=['all','28','29','30','31'];
-const tripLabel=k=>k==='all'?'四天三晚 · 12 月 28 至 31 日':'12 月 '+k+' 日 · '+days[Number(k)-28].title;
+const tripLabel=k=>k==='all'?'首尔 서울 · 12 月 28 至 31 日':'12 月 '+k+' 日 · '+days[Number(k)-28].title+' · '+zoneNames7[Number(k)-28];
 const tripLink=k=>tripOrigin+(k==='all'?'':'?view='+k);
 function inviteTrip(k){
  const target=tripLink(k), label=tripLabel(k);

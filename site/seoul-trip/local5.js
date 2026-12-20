@@ -2,17 +2,17 @@ const signAssets={
   "card": {
     "file": "card.webp",
     "url": "https://blog.spun.global/blog/panduan-t-money-dan-climate-card",
-    "title": "T-money 交通卡有多款卡面，认准卡上的 T-money 标志。"
+    "title": "T-money 交通卡（티머니）有多款卡面，认准卡上的 T-money 标志。"
   },
   "charge": {
     "file": "charge.webp",
     "url": "https://kojects.com/general-information/",
-    "title": "首尔地铁充值机示例。图中下方可选中文，右侧蓝色图标为交通卡充值。不同机型布局有差异。"
+    "title": "首尔地铁充值机示例。图中下方可选中文，右侧蓝色图标为交通卡充值（교통카드 충전）。不同机型布局有差异。"
   },
   "train": {
     "file": "train.webp",
     "url": "https://creatrip.com/en/blog/12607",
-    "title": "仁川机场 T1 交通中心，找蓝底「일반열차 · All stop Train」普通列车标识。"
+    "title": "仁川机场 T1 交通中心（교통센터），找蓝底「일반열차」普通列车标识。"
   }
 }
 ;
@@ -27,13 +27,13 @@ function search5(addr){return 'https://map.naver.com/p/search/'+encodeURICompone
 function navChoices(k,small=false){
  if(!stops[k])return '';
  let [,lat,lon,name,addr]=stops[k],pos=lat+','+lon;
- return '<div class="direct5">'+link(direction5(pos),'从当前位置出发','btn mapbtn')+btn('around:'+k,ic('pin',16)+' 附近设施')+(small?'':btn('myhome',ic('home',16)+' 回民宿'))+'</div>'
+ return '<div class="direct5">'+link(direction5(pos),'从当前位置出发','btn mapbtn')+btn('around:'+k,ic('pin',16)+' 附近设施')+(mapZones[1].includes(k)?btn('wc7','弘大洗手间'):'')+(small?'':btn('myhome',ic('home',16)+' 回民宿'))+'</div>'
 }
 function nearby5(k){
  let [label,lat,lon,name]=stops[k]||stops.y;
  const region=mapZones.findIndex(a=>a.includes(k));
  let center=({0:'염창역',1:'홍대입구역',2:'여의도역',3:k==='rr'||k==='han'?'한강진역':'이태원역',4:'둔촌동역',5:'인천공항1터미널',6:'김포공항역',7:'공덕역',8:'올림픽공원역'})[region]||name;
- modal('附近设施','<small>以'+esc(label)+'为中心查找。点击名称打开地图，在地图里选择营业中的地点。</small><div class="frows">'+[['洗手间','공중화장실','화장실이 어디예요?'],['便利店','편의점','이 근처에 편의점이 있나요?'],['药店','약국','근처에 문 연 약국이 있나요?'],['电梯','엘리베이터','엘리베이터가 어디예요?'],['行李柜','물품보관함','캐리어를 넣을 수 있는 보관함이 어디예요?'],['取款机','ATM','현금인출기가 어디예요?']].map(([cn,kr,s],i)=>'<div class="frow">'+link(search5(center+' '+kr),'<strong>'+cn+'</strong><small>'+center+' · '+kr+'</small>','faddr')+btn('asks:'+i,'韩语问路','btn')+'</div>').join('')+'</div>'+actions(btn('myhome','回民宿')+btn('air5:help','紧急求助')))
+ modal('附近设施','<small>在'+esc(label)+'附近查找，点名称查看地图。</small>'+koLine7(center)+(region===1?actions(btn('wc7','弘大洗手间','btn accent')):'')+'<div class="frows">'+[['洗手间','공중화장실','화장실이 어디예요?'],['便利店','편의점','이 근처에 편의점이 있나요?'],['药店','약국','근처에 문 연 약국이 있나요?'],['电梯','엘리베이터','엘리베이터가 어디예요?'],['行李柜','물품보관함','캐리어를 넣을 수 있는 보관함이 어디예요?'],['取款机','ATM','현금인출기가 어디예요?']].map(([cn,kr,s],i)=>'<div class="frow">'+link(search5(center+' '+kr),'<strong>'+cn+'</strong><small>'+center+' · '+kr+'</small>','faddr')+btn('asks:'+i,'韩语问路','btn')+'</div>').join('')+'</div>'+actions(btn('myhome','回民宿')+btn('air5:help','紧急求助')))
 }
 function dist5(k){
  let p=$('#distance5');if(!p||!stops[k])return;
@@ -58,7 +58,7 @@ function home5(edit=false){
  actions(btn('hcopy',ic('copy',15)+' 复制'+(addr?'门牌地址':'盐仓站名'))+btn('hdriver','给司机看','btn accent'))+
  '<div class="direct5">'+link(direction5(dst),'当前位置出发','btn mapbtn')+link(search5(to),'Naver 查地点','btn')+btn('atlas:y','盐仓站周边')+btn('around:y','找附近设施')+'</div><p class="footnote">可在外部地图中确认起点和路线。'+(addr?'请核对搜索结果的楼号和实际入口。':'上方韩文是车站名，尚未填入门牌。')+'</p>'+
  (addr?btn('hedit','修改门牌或出口','plain'):btn('hostmsg','询问房东 · 韩语','plain'))+
- '<h3 class="spaced">从哪里回去？</h3>'+actions(btn('route:1:back','弘大 · 602 路')+btn('route:4','梨泰院')+btn('route:5:back','遁村洞')+btn('air5:in','仁川机场'))+btn('air5:help','需要紧急帮助','plain'))
+ '<h3 class="spaced">从哪里回去？</h3>'+actions([['route:1:back','弘大 · 602 路','홍대입구역'],['route:4','梨泰院','이태원역'],['route:5:back','遁村洞','둔촌동역'],['air5:in','仁川机场','인천공항']].map(([a,c,k])=>btn(a,'<span>'+c+koLine7(k)+'</span>')).join(''))+btn('air5:help','需要紧急帮助','plain'))
 }
 function areaDo(cmd){
  let [op,k]=cmd.split(':');
@@ -79,13 +79,13 @@ function areaDo(cmd){
  return true
 }
 const backRoutes={
- 0:['盐仓 · 前往仁川 T1','盐仓乘 9 号线急行往金浦机场方向，到金浦机场站跟「공항철도」标识，转往仁川国际机场方向的机场铁路普通列车。按机票确认 T1 或 T2，留出找电梯的时间。','10:00 从民宿出发，预计 11:10–11:30 到 T1。先核对托运行李的退税查验要求。',['y','gimpo','arex','incheon']],
+ 0:['盐仓 · 前往仁川 T1','盐仓乘 9 号线急行往金浦机场（김포공항）方向，到金浦机场站跟「공항철도」标识，转往仁川国际机场方向的机场铁路普通列车。按机票确认 T1 或 T2，留出找电梯的时间。','10:00 从民宿出发，预计 11:10–11:30 到 T1。先核对托运行李的退税查验要求。',['y','gimpo','arex','incheon']],
  1:['弘大入口 · 回盐仓','在弘大入口站 14016 搭 602 路，盐仓站 16001 下车。核对站号和车头方向，来时下车点在对面。','拎了大包时，用民宿卡上的韩文地址给司机看。',['hout','yback','y']],
- 5:['遁村洞 · 回盐仓','5 号线往马川方向坐一站到奥林匹克公园，在站内换 9 号线急行往金浦机场方向，盐仓下车。','先看列车终点站，乘坐开往马川方向的支线。感觉累就用民宿卡打车。',['dun','park','y']]
+ 5:['遁村洞 · 回盐仓','5 号线往马川（마천）方向坐一站到奥林匹克公园，在站内换 9 号线急行往金浦机场（김포공항）方向，盐仓下车。','先看列车终点站，乘坐开往马川方向的支线。感觉累就用民宿卡打车。',['dun','park','y']]
 };
 function homeward(d,i){return (d===3&&i===1)||(d===0&&i===9)||(d===2&&i===6)}
 function ways5(d,i,n){return 'route:'+n+(homeward(d,i)?':back':'')}
 function reverseSheet(i){
- const [title,desc,hint,keys]=backRoutes[i],[,t,l,h,tt,m,x]=journeys[i];
- modal(title,'<p>'+desc+'</p>'+actions(btn(i===0?'air5:out':'myhome',i===0?'返程分步指引':'回民宿 · 给司机看','btn accent'))+'<div class="rt"><div class="trans">公共交通 · '+t+' 分钟</div>'+range(l,h)+'<div class="trans">打车 · '+tt+' 分钟</div>'+range(m,x)+'<p class="advice">'+hint+'</p></div>'+actions(keys.map(k=>markAt(k,stops[k][0])).join('')))
+ const [title,desc,hint]=backRoutes[i],[,t,l,h,tt,m,x]=journeys[i];
+ modal(title,'<p>'+desc+'</p>'+actions(btn(i===0?'air5:out':'myhome',i===0?'返程分步指引':'回民宿 · 给司机看','btn accent'))+'<div class="rt"><div class="trans">公共交通 · '+t+' 分钟</div>'+range(l,h)+'<div class="trans">打车 · '+tt+' 分钟</div>'+range(m,x)+'<p class="advice">'+hint+'</p></div>'+routeNames7(i,true))
 }
