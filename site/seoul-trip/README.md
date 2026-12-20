@@ -4,7 +4,9 @@
 
 [打开互动版](https://lingyili01.github.io/seoul-trip/)　·　[逛街清单](./shopping.md)
 
-这里可以直接在 GitHub 看行程。选一天查看路线、交通费、用餐和门店韩文名。
+[🔵 28 日 弘大](https://lingyili01.github.io/seoul-trip/?view=28)　[🩷 29 日 汉南洞](https://lingyili01.github.io/seoul-trip/?view=29)　[🟢 30 日 遁村洞](https://lingyili01.github.io/seoul-trip/?view=30)　[🟠 31 日 仁川](https://lingyili01.github.io/seoul-trip/?view=31)
+
+点上面的日期打开当天手帖，左右滑动翻页。也可以直接在下面选一天，在 GitHub 查看路线、交通费、用餐和门店韩文名。
 
 ### [12 月 28 日　弘大初夜](./day-28.md)
 

@@ -75,11 +75,11 @@ function boughtBtn(id){
  return btn('bought:'+id,(done?ic('check',16)+' 已买到':'标为已买'),'btn '+(done?'mapbtn':''))
 }
 function myCard(x){
- return '<article class="prod ownprod"><div class="prodtop">'+(x.img?btn('myphoto:'+x.id,ownImage(x.img),'mythumb','放大参考图'):'<span class="square">'+ic('bag',22)+'</span>')+'<div class="grow"><h3>'+esc(x.name)+'</h3><small>'+esc(x.shop||'自添物品')+' · '+x.qty+' 件</small>'+(x.unit===null?'<small>价格待定</small>':pair(x.qty*x.unit))+'</div></div>'+(x.note?'<p class="ownnote">'+esc(x.note)+'</p>':'')+actions(boughtBtn(x.id)+btn('duo:expense:'+x.id,'记一笔')+btn('editwish:'+x.id,'编辑')+btn('removewish:'+x.id,'删除'))+'</article>'
+ return '<article class="prod ownprod"><div class="prodtop">'+(x.img?btn('myphoto:'+x.id,ownImage(x.img),'mythumb','放大参考图'):'<span class="square">'+ic('bag',22)+'</span>')+'<div class="grow"><h3>'+esc(x.name)+'</h3><small>'+esc(x.shop||'自添物品')+' · '+x.qty+' 件</small>'+(x.unit===null?'<small>价格待定</small>':pair(x.qty*x.unit))+'</div></div>'+(x.note?'<p class="ownnote">'+esc(x.note)+'</p>':'')+actions(boughtBtn(x.id)+btn('editwish:'+x.id,'编辑')+btn('removewish:'+x.id,'删除'))+'</article>'
 }
 function wantPage(list){
  const n=wishSize(),bought=list.filter(x=>state.bought[x.id]).length+state.personal.filter(x=>state.bought[x.id]).length,unknown=state.personal.filter(x=>x.unit==null).length;
- return '<div class="basket"><div><b>共 '+n+' 款 · 买到 '+bought+' 款</b><small>已知价格合计，含已买物品'+(unknown?' · '+unknown+' 款待定':'')+'</small></div>'+pair(wishes())+'</div><div class="wishhead">'+btn('editwish','＋ 添加物品','btn accent')+(n?btn('duo:pick','采购记账')+btn('copywish',ic('copy',16)+' 复制清单'):'')+'</div><p class="footnote">'+(saved?'只保存在这台设备的当前浏览器。':'浏览器限制了本机保存，请复制清单备份。')+'推荐款按一件计，自添物品按数量计。</p>'+(n?'<div class="grid goods">'+state.personal.map(myCard).join('')+list.map(x=>product(x.g,x.i,true)).join('')+'</div>':panel('还没有心愿物品','<p>可以自己添加店里看到的商品，也能点推荐款的爱心收藏。</p>'+btn('shop:rr','看看 RR 五款')))
+ return '<div class="basket"><div><b>共 '+n+' 款 · 买到 '+bought+' 款</b><small>已知价格合计，含已买物品'+(unknown?' · '+unknown+' 款待定':'')+'</small></div>'+pair(wishes())+'</div><div class="wishhead">'+btn('editwish','＋ 添加物品','btn accent')+(n?btn('copywish',ic('copy',16)+' 复制清单'):'')+'</div><p class="footnote">'+(saved?'只保存在这台设备的当前浏览器。':'浏览器限制了本机保存，请复制清单备份。')+'推荐款按一件计，自添物品按数量计。</p>'+(n?'<div class="grid goods">'+state.personal.map(myCard).join('')+list.map(x=>product(x.g,x.i,true)).join('')+'</div>':panel('还没有心愿物品','<p>可以自己添加店里看到的商品，也能点推荐款的爱心收藏。</p>'+btn('shop:rr','看 RR 试穿清单')))
 }
 function copyWish(){
  let cash=x=>'₩'+fmt(x,0)+' ≈ ¥'+fmt(x/rate),prefix=id=>state.bought[id]?'☑ ':'☐ ';

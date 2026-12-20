@@ -5,7 +5,7 @@ function track5(){
  if(!currentCmd5)return '';
  if(!sheet.open){sheetPath5=[];lastCmd5=''}
  let old=family5(lastCmd5),cur=family5(currentCmd5);
- if(!backing5&&sheet.open&&lastCmd5&&cur!==old&&/^(node|spot|rrpage|stay|flight|product|arrival|cut|clinic|demo|map|route|myhome|around|air5|din\w*|cmp|deal|plan|sign)$/.test(old)&&!/^(hsave|hreset|hclear|hedit|fexit)$/.test(cur)){
+ if(!backing5&&sheet.open&&lastCmd5&&cur!==old&&/^(picture6|node|spot|rrpage|stay|flight|product|arrival|cut|clinic|demo|map|route|myhome|around|air5|din\w*|cmp|deal|plan|sign)$/.test(old)&&!/^(hsave|hreset|hclear|hedit|fexit)$/.test(cur)){
   sheetPath5.push({cmd:lastCmd5,scroll:sheet.scrollTop||0});if(sheetPath5.length>8)sheetPath5.shift()
  }
  if(cur==='product'){lastCmd5='product:'+currentCmd5.split(':')[1]}
@@ -33,12 +33,9 @@ function dispatch(cmd){
  try{
   if(cmd.startsWith('demo:')){let [,n,t]=cmd.split(':');return fTry(Number(n),t?+t:undefined)}
   if(cmd.endsWith(':back')&&cmd.startsWith('route:'))return reverseSheet(+cmd.split(':')[1]);
-  if(handleTripShare(cmd)||fDo(cmd)||areaDo(cmd)||airportAction(cmd)||diningAction(cmd)||compareAction(cmd)||duoAction(cmd))return;
+  if(mobileAction6(cmd)||shopAction6(cmd)||handleTripShare(cmd)||fDo(cmd)||areaDo(cmd)||airportAction(cmd)||diningAction(cmd)||compareAction(cmd))return;
   return dispatchCore(cmd)
  }finally{currentCmd5=old}
-}
-function tools5(){
- return '<div class="kit5">'+[['air5:in','plane','落地到民宿'],['air5:out','trip','退房到登机'],['air5:card','money','购卡与支付'],['air5:help','phone','紧急求助'],['myhome','home','回民宿'],['demo:0','clock','试走行程'],['cmp:all','bag','国内外比价'],['duo:bill','money','两人分账'],['duo:share','heart','交换清单']].map(([a,b,c])=>btn(a,ic(b,21)+c,'')).join('')+'</div>'
 }
 function step5(d,i){
  let x=fPlan(d)[i];return '<span class="priority5 '+(x.lock?'lock':'')+'">'+(x.done?'完成':x.tag)+'</span>'

@@ -50,14 +50,14 @@ function showStop(d,j,other=false){
  if(k==='wonton'){des='18:05 为深圳当地计划落地时间，取完行李再沿回家路线选面店，不限定餐厅。'}
  if(o.route!=null)act+=btn(ways5(d,i,o.route),'交通与费用');
  if(o.act)act+=btn(o.act,captions[o.act]);
- if(o.shop)act+=btn('shop:'+o.shop,'看五款商品','btn accent');
+ if(d===0&&i===1)act+=btn('air5:in','落地七步');if(o.shop)act+=btn('shop:'+o.shop,'浏览店内清单','btn accent');
  if(o.say)act+=btn('mealcard:'+d+':'+i,'韩语点餐');
  if(o.deal)act+=btn('deal:'+o.deal,'看优惠');
  if(o.url)act+=link(o.url,o.link);
  if(price)reserve='<p class="amount">两人约 '+pair(price)+'</p>';
  let nav=target&&k!=='wonton'&&k!=='szbreak'?btn('atlas:'+target,ic('pin',15)+' 地图','btn mapbtn'):'';
  if(k==='arex'&&d===3)nav=btn('atlas:gimpo','金浦换乘地图','btn mapbtn');
- modal(eventTitle,'<strong class="copper">12 月 '+(28+d)+' 日　'+t+'</strong>'+lead+story(k,0,{tight:true,skip:d===3&&i===1})+'<p>'+des+'</p>'+reserve+actions(fExtra(d,i)+nav+act)+btn('jumpday:'+d+':'+i,'定位到行程卡片','plain'))
+ modal(eventTitle,'<strong class="copper">12 月 '+(28+d)+' 日　'+t+'</strong>'+lead+story(k,0,{tight:true,skip:d===3&&i===1})+'<p>'+des+'</p>'+reserve+actions(fExtra(d,i)+nav+act)+(tab==='trip'?'':btn('jumpday:'+d+':'+i,'回到这段行程','plain')))
 }
 function guideAction(cmd){
  const [op,x,y]=cmd.split(':'),d=+x,j=+y;

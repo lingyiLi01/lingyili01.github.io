@@ -10,13 +10,13 @@
 .mark{font:800 1.1rem/1 Arial;color:white;letter-spacing:-.05em}.m-oy{background:#dbed82;color:#223024;display:inline-flex;align-items:center;justify-content:center;letter-spacing:-.08em}.m-oy span{color:#506822}.m-da,.m-puff{background:#da3541}.m-da b,.m-puff b{width:6px;height:6px;border-radius:50%;background:white;box-shadow:-8px 8px white,8px 8px white,-8px -8px white,8px -8px white}.m-rr{background:#e6e2f0;color:#201c2d;font-style:italic}.m-mu,.m-nfc{background:#f7bdcf;color:#1c1922}.m-h,.m-shoes,.m-tree,.m-extra,.m-clothes{font:italic 700 1.5rem/1 Georgia;color:#a34831;background:#eae4d9}.m-up,.m-clinic,.m-tax{background:#1c555d;font-size:.94rem}.m-ico{color:var(--gold)}.filters{margin:0 calc(-1 * var(--pad)) 12px;position:sticky;top:0;z-index:3;background:#fffbf6f5;backdrop-filter:blur(16px)}.filterscroll{display:flex;overflow:auto;gap:8px;padding:10px var(--pad);scrollbar-width:none;position:relative}.filterscroll::-webkit-scrollbar{display:none}.chip{border:1px solid var(--line);border-radius:100px;padding:9px 15px;white-space:nowrap;flex:none;font-size:.93rem}.chip.active{border-color:#f3c1ab}.prodtop,.brandrow,.storetitle,.menubtn,.phrase{gap:12px}.prodtop{align-items:start}.prodtop h3{margin:3px 0 6px}.prod{margin-bottom:12px;padding:17px 15px}.goods.grid .prod{margin:0}.storeinfo h2{font-size:1.12rem}.brandrow small,.storetitle small{margin-top:3px}.index{color:var(--gold);font-family:Georgia,serif;font-size:1.35rem;min-width:27px}.pbody{margin:8px 0 0 39px}.pbody p{margin:.35rem 0}.like,.round{border-radius:50%;background:#f8ede5;border:1px solid var(--line);color:#775548}.like.filled{color:#cb443b;background:#ffdfd4}.filled svg{fill:currentColor}.basket{padding:16px;margin:14px 0;flex-wrap:wrap}.offer{min-height:180px;display:flex;justify-content:space-between;gap:16px;flex-direction:column}.offer strong{font-size:1.06rem}.offer .line,.offer .brandrow{width:100%}.offer .copper{font-size:.875rem}
 .line{flex-wrap:wrap}.panel .line{margin:13px 0}.total{font-size:1.3rem;margin:10px 0}.trans{gap:9px;margin:15px 0 6px}.todo,.phrase{padding:16px 0 13px;border-top:1px solid var(--line)}.todo>button{display:flex;gap:12px;width:100%}.box{height:23px;width:23px;border-radius:8px;border:1px solid #bda28d;display:grid;place-items:center;flex:none;margin-top:1px}.checked .box{background:var(--gold);color:#fff}.checked b{color:#846d65;text-decoration:line-through}.todo small,.menubtn small,.phtext small{margin-top:5px}.todo .actions{margin-left:35px}.phrase{display:flex;align-items:center}.phtext{flex:1;font-size:1.05rem}.listen{width:42px;height:42px}.menubtn{border-radius:18px}.flight{margin:14px 0}.flight strong{display:block;font-size:1.5rem}.flight svg{color:var(--gold)}.spaced{margin-top:24px}label{display:block;font-size:.91rem;color:#674f46;margin:15px 0 5px}input{background:#fff;border:1px solid #ecded3;border-radius:13px;padding:12px 13px;width:100%;min-width:0;font-size:1.02rem;margin-top:6px}.locked{overflow:hidden}dialog{padding:0;background:#fffcf8;color:#382923;border:1px solid #ecdfd5;box-shadow:0 -16px 60px #5532231f;position:fixed;inset:auto 0 0;margin:0 auto;max-height:86dvh;max-width:590px;width:100%;border-radius:26px 26px 0 0;overscroll-behavior:contain}dialog::backdrop{background:#41302669;backdrop-filter:blur(5px)}.sheettop{background:#fffcf8f7;padding:17px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}.sheettop h2{font-size:1.17rem}.sheetbody{padding:21px 20px calc(34px + env(safe-area-inset-bottom))}.sheetbody li{margin-bottom:13px;padding-left:3px;color:#504039;line-height:1.72}.sheetbody li::marker{color:var(--gold)}ol{padding-left:23px}.kocard{font-size:clamp(1.29rem,5.6vw,1.78rem);color:#3c2720;background:#fff4df;border-radius:19px;padding:20px;overflow-wrap:anywhere;line-height:1.62;font-weight:550;user-select:text}.sheetbody .plain,.panel .plain{margin-top:12px}
 #toast{pointer-events:none;position:fixed;z-index:8;bottom:108px;left:50%;transform:translateX(-50%);box-shadow:0 8px 30px #0004;white-space:nowrap;max-width:94%;border-radius:15px;background:#fce8d6;color:#483228;padding:12px 16px;font-size:.9rem;transition:opacity .18s;opacity:0}#toast.on{opacity:1}
-@media(min-width:610px){.feature{gap:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}dialog{inset:0;margin:auto;border-radius:25px;height:fit-content}.short:hover svg,.btn:hover,.panel.offer:hover,.menubtn:hover,.chip:hover,}
-@media(min-width:840px){#app{padding-top:30px}.front{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding-top:clamp(20px,5vh,56px);align-items:start}.sectiontitle:first-child{margin-top:0}.rightside .scene{min-height:185px}.twocol{grid-template-columns:minmax(0,.89fr) minmax(0,1.11fr);gap:32px;align-items:start}.twocol aside{position:sticky;top:82px}.twocol:has(#rate) aside{position:static}.daypic{height:270px}.daytabs{max-width:470px;margin-bottom:29px}.menu{grid-template-columns:repeat(3,minmax(0,1fr))}.prod{padding:21px}.grid{gap:18px}.daytabs button:hover{background:#fff3e5}.pagehead{padding-top:20px}.pagehead h1{font-size:2.5rem}.filterscroll{flex-wrap:wrap;justify-content:flex-start}.filters{position:static;background:none}.grid .panel,.menubtn{height:100%}.grid .offer{height:100%}}
+
+
 @media(max-width:365px){:root{--pad:14px}.cue{padding:12px 10px;gap:8px}.cue .square{height:35px;width:35px}.cue strong{font-size:.9rem}.event{grid-template-columns:44px minmax(0,1fr);gap:6px}.eventbody{padding-left:11px}.when{font-size:.78rem}.btn{padding:8px 10px}.pbody{margin-left:0}.prodtop{gap:8px}.nav{font-size:.8rem}.panel{padding:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:609px){.sectiontitle{margin-top:16px;margin-bottom:9px}.eventbody .price{white-space:normal}.offer .brandrow{gap:10px}.event .actions .btn{padding:8px 10px}}
 @media(max-height:759px) and (max-width:610px){.short{gap:4px}}
-@media(min-width:1100px){}
+
 .groupgrid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.groupgrid button{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:7px;background:var(--p);border:1px solid var(--line);border-radius:16px;min-height:107px;text-align:center}
 .price{white-space:normal}.sheetbody .price{white-space:normal}.pricelabel{display:block;font-size:.92rem;color:#786860;padding-top:5px}.sheetbody #toast{position:fixed;bottom:45px;z-index:100}.mapline{font-weight:550;margin:7px 0 12px;font-size:.92rem}
 /* Travel maps */
@@ -152,30 +152,9 @@ p.placecopy,.event p.placecopy,.storeinfo p.placecopy,.mapsheet p.placecopy{colo
 #viewnote small{margin-top:6px;overflow-wrap:anywhere}
 .creditlink{text-decoration:underline;text-underline-offset:3px}
 .aboutplace{border-top:1px solid var(--line);padding-top:11px;margin:11px 4px 0;font-size:.9rem;line-height:1.75}
-@media(min-width:640px){
-.photoindex{grid-template-columns:repeat(2,minmax(0,1fr))}
-.photocard{height:100%;display:flex;flex-direction:column}
-.phtext{display:flex;flex-direction:column;flex:1}
-.phbuttons{margin-top:auto}
-.mast{height:81px}
-}
-@media(min-width:840px){
-#app:has(.front){padding-top:6px}
-.front{grid-template-columns:1fr 1fr;gap:34px;align-items:start}
-.postcard{height:clamp(340px,39vw,440px)}
-.lead{position:sticky;top:18px}
-.rings{margin-right:0;padding-right:0}
-.shortcutline{margin:23px 0}
-.sectiontitle:first-child{margin-top:0}
-.daytile .pic{height:clamp(132px,15vw,175px)}
-.dayname b{font-size:1.1rem}
-.dayname small{font-size:.83rem}
-.event{padding:20px}
-.mastlink{font-size:15px;padding:7px 14px}
-.mast>div{gap:12px}
-.brandstamp{font-size:22px}
-}
-@media(min-width:978px){.photoindex{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+
 @media(max-width:365px){
 .mast{height:59px}.brandstamp{font-size:18px;gap:4px}.mastlink{padding:6px 9px;font-size:13px}.mast>div{gap:6px}
 .postcaption span,.shortcutline .short{font-size:13px}
@@ -190,7 +169,7 @@ p.placecopy,.event p.placecopy,.storeinfo p.placecopy,.mapsheet p.placecopy{colo
 .phtext p{margin-bottom:14px}
 .shortcutline .short,.storyring,.mealchip{font-size:.875rem}
 .rings{overscroll-behavior-x:contain}
-@media(min-width:840px) and (max-height:900px){.lead{position:static}}
+
 @media(max-width:365px){.shortcutline .short{font-size:.82rem}.dayname small{font-size:.75rem}.dart{display:none}}
 
 /* 每日手绘线路 */
@@ -219,10 +198,7 @@ p.placecopy,.event p.placecopy,.storeinfo p.placecopy,.mapsheet p.placecopy{colo
 .twocol.travelview aside{position:static}
 .travelview aside>.btn{margin-top:11px;width:100%}
 .event{scroll-margin:12px}
-@media(min-width:840px){
-.travelview{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
-.travelview .daytabs{max-width:100%}
-}
+
 @media(hover:hover){.spot:hover .drawn{transform:translateY(-3px) rotate(-3deg) scale(1.07)}.tinyaction:hover{background:#ffe7c3}}
 @media(max-width:335px){.spotname{font-size:14px}.spotstreet{font-size:11px}.leg{font-size:10px}.drawn{max-width:71px;max-height:71px}}
 

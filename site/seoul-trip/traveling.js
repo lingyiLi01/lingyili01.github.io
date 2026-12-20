@@ -12,7 +12,7 @@ function inviteTrip(k){
  '<div class="duosendrow">'+btn('travelcopy:'+k,ic('copy',17)+' 复制链接','btn accent')+(canShare?btn('travelsend:'+k,ic('invite',17)+' 手机分享','btn mapbtn'):'')+'</div>'+
  '<p class="duofine">复制链接发到微信即可。收到链接的人可查看完整行程，含航班、住宿和预约安排。请选择信任的旅伴。</p>'+
  '<details><summary>怎样添加到手机桌面？</summary><p>苹果手机用 Safari 打开，从分享菜单选「添加到主屏幕」。安卓手机可在浏览器菜单中找「添加到主屏幕」。微信中看不到选项时，先用系统浏览器打开。</p></details>'+
- '<details><summary>我们能看见彼此的记录吗？</summary><p>链接只打开原行程。临时调整、门牌和勾选进度各自保存在当前浏览器。换手机或浏览器不会自动同步。账本和心愿单可另行交换。</p>'+btn('duo:share','交换账本和心愿单','btn mapbtn')+'</details></div>')
+ '<details><summary>我们能看见彼此的记录吗？</summary><p>链接只打开原行程。临时调整、门牌和勾选进度各自保存在当前浏览器。换手机或浏览器不会自动同步。心愿单可单独复制给对方。</p></details></div>')
 }
 async function sendTrip(k){
  try{await navigator.share({title:'冬日首尔 · 两人同行',text:tripLabel(k),url:tripLink(k)})}

@@ -180,15 +180,6 @@ function fTry(d,min){
  modal('试走当天行程','<small>选首尔时间，看当时的提示。试走不影响手机时间，调整行程会保留。</small><div class="fopts fdates">'+days.map((_,i)=>btn('demo:'+i,'12.'+(i+28),'fopt '+(d===i?'active':''))).join('')+'</div><label class="ftimelabel">模拟首尔时间 <input type="time" id="ftest" data-d="'+d+'" value="'+fClock(min)+'"></label><div id="fresult">'+fBoard(d,min,true)+'</div>'+actions(btn('day:'+d,'当天行程')+btn('myhome','回民宿')+btn('air5:help','紧急求助')))
 }
 document.addEventListener('input',e=>{if(e.target.id==='ftest'&&e.target.value)$('#fresult').innerHTML=fBoard(+e.target.dataset.d,fMinutes(e.target.value),true)});
-function fLaunch(){
- const d=fReal().day;
- return '<div id="ftoday">'+fToday()+'</div>'+
- '<div class="gate5">'+[['air5:in','plane','落地到民宿','取箱 · 购卡 · 换乘'],['air5:out','trip','退房到登机','退税 · 托运 · 安检']].map(([cmd,icon,h,l],i)=>btn(cmd,'<span>'+ic(icon,21)+'</span><b>'+h+'</b><small>'+l+'</small>','gateway g'+i)).join('')+'</div>'+
- '<div class="small5">'+btn('demo:'+(d>=0&&d<=3?d:0),ic('clock',16)+' 试走行程','')+btn('duo:bill',ic('money',16)+' 两人分账','')+btn('air5:help',ic('phone',16)+' 求助','')+'</div>'
-}
-function fQuick(d){
- return actions((d===0?btn('air5:in','落地七步','btn accent'):d===3?btn('air5:out','返程六步','btn accent'):btn('myhome','回民宿'))+btn('demo:'+d,'试走当天')+btn('travel:'+(d+28),ic('invite',16)+' 分享当天')+btn('air5:help','求助'))
-}
 function fExtra(d,i){
  let a='';
  if(d===0&&i===2)a=btn('air5:in','落地七步','btn accent');
