@@ -1,6 +1,6 @@
 const layouts6=[
 ['抵达首尔，','逛弘大','弘益路的冬日街景','hong4','轻装出门','落地先到盐仓放好箱子。傍晚沿弘益路逛三家店，饿了就去吃一锅热乎的猪骨汤。',[[1,'仁川机场','13:55','incheon'],[3,'盐仓民宿','约 16:30','stay'],[5,'弘大三店','17:45','mu']],2,'机场去民宿，怎么走？',8,'土豆猪骨汤','两个人点一份原味小锅。','oy','弘大彩妆手帖','腮红、气垫和日常眼影'],
-['从汝矣岛到','汉南洞','汝矣岛 · 现代百货的室内花园','hy1','今天必逛 RR','午饭后慢慢试衣，16:40 收好小票，17:00 从现代百货出发。给汉南洞的 RR 留一小时。',[[3,'现代百货','12:00','hy'],[9,'汉南 RR','17:50','rr1'],[10,'梨泰院','19:10','beef']],8,'去 RR，地铁还是打车？',10,'烤牛小肠','两份牛小肠，最后加一份炒饭。','rr','RR 款式目录','按款号查款与核价'],
+['从汝矣岛到','汉南洞','汝矣岛 · 现代百货的室内花园','hy1','今天必逛 RR','午饭后慢慢试衣，16:40 收好小票，17:00 从现代百货出发。给汉南洞的 RR 留一小时。',[[3,'现代百货','12:00','hy'],[9,'汉南 RR','17:50','rr1'],[10,'梨泰院','19:10','beef']],8,'去 RR，地铁还是打车？',10,'烤牛小肠','两份牛小肠，最后加一份炒饭。','rr','RR 分类选购','按预算选款，到店核价'],
 ['遁村洞的','慢午后','江东区 · 遁村洞街区','dun','预约待确认','早晨在盐仓买两卷紫菜包饭，午饭在诊所附近吃。下午留给预约，晚上不用赶场。',[[0,'盐仓早餐','10:35','roll'],[2,'参鸡汤','13:05','chicken'],[4,'诊所待确认','15:00','care']],1,'从盐仓去遁村洞',2,'鲸鱼参鸡汤','一碗原味，一碗紫苏籽口味。',null,'预约前要确认什么','时间、中文沟通和费用'],
 ['带着回忆','回深圳','仁川 · 一号航站楼','incheon3','留足退税时间','吃完热汤饭，10:00 从盐仓出发。到机场先问清退税查验顺序，再托运行李。',[[0,'盐仓早餐','08:45','rice'],[2,'仁川机场','约 11:20','incheon1'],[4,'飞往深圳','14:55','sz']],1,'去机场，多久能到？',3,'石锅拌饭','搭配海鲜嫩豆腐和烤牛肉。',null,'回程航班 ZH634','14:55 起飞，18:05 到深圳']]
 const short6=[
@@ -30,13 +30,13 @@ function quickRow6(a,b,c,t=''){
 }
 function home6(){
  const {day:n}=fReal(),active=n>=0&&n<4,d=active?n:didx;
- const cover=btn('day:'+(active?d:0),shot('hong',4,'',true)+'<span class="coverdate6">2026　12.28 — 12.31</span><span class="covertitle6"><b>冬日首尔</b><small>四天三晚　／　两人同行</small></span><span class="open6">'+(active?'今天的行程':n<0?'翻开行程':'回看行程')+ic('book',17)+'</span>','cover6');
+ const cover=cover8(d,active,n<0);
  return '<div class="home6">'+mast6('首尔旅行手帖')+'<div id="ftoday">'+fToday()+'</div>'+cover+
  (!active?'<div id="next">'+cue()+'</div>':'')+
  '<div class="homeactions6">'+[[active?'myhome':'prep',active?'home':'list',active?'回民宿':'行前清单'],['mapall','map','路线地图'],['say','say','常用语']].map(([a,b,c])=>btn(a,ic(b,19)+c,'')).join('')+'</div>'+
  '<div class="contents6">'+page6('四日目录','12 月 · 首尔')+chapters6.map(([zone,title,line,icn,k,x],i)=>btn('day:'+i,
  '<span class="num6">'+(28+i)+'<small>'+days[i].week+'</small></span><span class="tile6">'+shot(i===0?'hong':k,i===0?4:x)+'</span><span class="grow"><b>'+title+'</b>'+koLine7(['홍대 · 홍익로','여의도 · 한남동 · 이태원','둔촌동','인천공항'][i])+'<small>'+line+'</small></span>'+ic('next6',17),'indexday6 '+color6(i))).join('')+'</div>'+
- '<section class="scroll6">'+page6('随身存好','出门前核对')+quickRow6('flight','plane','往返航班','ZH633 / ZH634')+quickRow6('stay','house','盐仓民宿','Line9 Stay')+quickRow6('wish','heart','购物心愿单',wishCount6()+' 款')+'</section></div>'
+ '<section class="scroll6">'+page6('随身存好','出门前核对')+quickRow6('flight','plane','往返航班','ZH633 / ZH634')+quickRow6('stay','house','盐仓民宿','Line9 Stay')+quickRow6('weather','sun','天气与穿衣','按天查看')+'</section></div>'
 }
 function wishCount6(){return Object.values(state.hearts).filter(Boolean).length+(state.personal?.length||0)}
 function tools6(){
@@ -44,7 +44,7 @@ function tools6(){
  ['在路上',[['wc7','pin','弘大洗手间','화장실 · 问密码'],['myhome','home','回民宿','我的地址'],['say','say','常用语','发音与大字卡'],['mapall','map','行程地图','找路线与地址'],['air5:help','phone','紧急求助','联络与翻译']]],
  ['出发前',[['prep','list','行前清单',count('checks')+' / '+allPack],['flight','plane','往返航班'],['stay','house','盐仓住宿与地暖'],['weather','sun','四天穿衣建议'],['cut','cut','发廊预约'],['clinic','clinic','诊所资料']]],
  ['机场与交通',[['air5:in','plane','从落地到入住'],['arrival','clock','估算到民宿时间'],['air5:out','ticket','退房到登机'],['air5:card','money','交通卡与支付'],['transit','trip','公共交通和打车']]],
- ['购物与花费',[['deals','ticket','优惠与退税'],['budget','money','韩元换算与预算'],['apple','phone','苹果手机官网预算'],['cmp:all','bag','淘宝与韩国门店比价']]],
+ ['购物与花费',[['budget','money','韩元换算与预算'],['apple','phone','苹果手机官网预算']]],
  ['照片与手册',[['albums:0','camera','实拍相册',photoCount+' 张'],['travel:all','invite','分享给旅伴'],['about','book','信息来源与使用说明']]]
  ];
  return '<div class="tools6">'+mast6('随身工具')+groups.map(([t,ops],i)=>{const l=ops.map(x=>quickRow6(...x)).join('');return i?'<details><summary>'+t+ic('next6',17)+'</summary>'+l+'</details>':page6(t,'常用')+l}).join('')+'</div>'
@@ -82,12 +82,12 @@ function trip6(){
  const caption=fEdited(d)?fMessage(d):note;
  const weather=btn('weather:'+d,skyIcon(w.type)+'<span><b>'+w.lo+'° 至 '+w.hi+'°C</b>　'+esc(w.desc)+'</span><strong>穿什么 '+ic('next6',14)+'</strong>','weather6');
  const lead='<div class="heading6"><b>'+num+'</b><div><small>12 月 '+(28+d)+' 日 '+day.week+' · '+['轻装逛美妆','百货与 RR','参鸡汤与预约','退税与登机'][d]+'</small><h1>'+a+'<mark>'+b+'</mark></h1></div></div>'+
- mapHero7(d)+(d===0?wcButton7():'')+weather+
+ mapHero8(d,focus8[d])+(d===0?wcButton7():'')+weather+
  '<p class="blurb6">'+caption+'</p>';
  const stops='<div class="pair6">'+btn('atlas:'+mapStart[d],ic('map',18)+' 导航地图','')+btn(ways5(d,r,o.route),ic('trip',18)+' 交通比价','')+'</div>';
  const rows='<section class="scroll6 schedule6">'+page6('时间表',btn('flow:'+d,ic('clock',16)+' 调整行程','mini6'))+'<small class="local6">当地时间 · 点一站查看详情</small>'+times6(d,p)+btn('runs:'+d,ic('check',16)+' 勾选已完成的行程','mini6 checklist6')+'</section>';
  const food=p[m].skip?'':btn(node6(d,m),shot(shotRoute[d][m])+'<span class="dishlabel6">'+(d<2?'晚餐':'午餐')+'</span><span class="dishtext6"><b>'+meal+'</b>'+koLine7(eventNames7[d][m].dish)+'<span>'+desc+'</span><small>两人约</small>'+pair(day.events[m][5].meal)+'</span>','dish6');
- const feature='<section class="scroll6">'+food+btn(g?'shop:'+g:(d===2?'myhome':'flight'),shot(g||(d===2?'stay':'sz'))+'<span class="grow"><b>'+(g?shopname:(d===2?'回盐仓民宿':shopname))+'</b>'+koLine7(g?photoNames7[g]:d===2?'염창역':'인천공항 → 선전')+'<small>'+(d===2?'门牌与回程指引':hint)+'</small></span>'+ic('next6',17),'feature6')+'</section>';
+ const feature='<section class="scroll6">'+food+(g?'':btn((d===2?'myhome':'flight'),shot(g||(d===2?'stay':'sz'))+'<span class="grow"><b>'+(g?shopname:(d===2?'回盐仓民宿':shopname))+'</b>'+koLine7(g?photoNames7[g]:d===2?'염창역':'인천공항 → 선전')+'<small>'+(d===2?'门牌与回程指引':hint)+'</small></span>'+ic('next6',17),'feature6'))+'</section>';
  return '<div class="trip6">'+dateRail6(d)+'<article class="paper6">'+mast6('街区手帖　'+num+' / 04',String(28+d))+lead+stops+
  '<div class="actions6">'+quickRow6(extraCmd,sym,extra,extraInfo)+'</div>'+rows+feature+
  '<footer class="footer6">'+btn(d?'day:'+(d-1):'home',ic('back6',16)+(d?'前一天':'看目录'),'')+btn('albums:'+(d+4),ic('camera',16)+' 当天相册','')+btn(d<3?'day:'+(d+1):'home',(d<3?'后一天':'回首页')+ic('next6',16),'')+'</footer></article></div>'
@@ -109,7 +109,7 @@ function syncSound6(){
  sw.setAttribute('aria-pressed',String(!!on));sw.setAttribute('aria-label','翻页音效，当前'+(on?'开启':'关闭'))
 }
 function setSkin6(){
- let n=fReal().day,j=tab==='trip'?didx:tab==='home'&&n>=0&&n<=3?n:tab==='bag'?1:-1;
+ let n=fReal().day,j=tab==='trip'?didx:tab==='home'&&n>=0&&n<=3?n:tab==='bag'?(group==='stores'||group==='wish'?-1:['oy','mu','puff','da'].includes(group)?0:1):-1;
  document.body.setAttribute?.('data-chapter',j);
  document.body.setAttribute?.('data-screen',tab);
  document.querySelector('meta[name=theme-color]')?.setAttribute?.('content',['#edf6ff','#fff0f3','#e8f7ef','#fff2db'][j]||'#fffdf7')
@@ -156,7 +156,7 @@ function mobileAction6(cmd){
  }
  if(cmd==='trip'&&tab==='home'){const x=fReal().day;if(x>=0&&x<4)didx=x}
  if(a==='day'||cmd==='trip'&&tab==='home'){turn6(a==='day'?+v:didx);return true}
- if(a==='picture6'){modal('当天插画路线',sketch(+v)+actions(btn('atlas:'+mapStart[+v],'查看街区地图','btn accent')));return true}
+ if(a==='picture6'){modal('当天路线',mapHero8(+v,0));return true}
  if((a==='like'||a==='want')&&!state.hearts[v])fx6(false);
  return false
 }

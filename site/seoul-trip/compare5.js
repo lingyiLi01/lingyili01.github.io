@@ -92,7 +92,7 @@ const cmpSeoul = (() => {
     }).join('');
     modal('淘宝与韩国门店比价','<div class="cmp5"><div class="cmp5tabs">'+tabs.map(([v,n,c])=>btn('cmp:list:'+v,n+' '+c,'btn '+(v===filter?'accent':''))).join('')+'</div>'+
      (rows||'<div class="zero7"><b>'+(filter==='worth'?'暂无确认在韩国更便宜的商品':filter==='mine'?'还没有收藏商品':'还没有核价记录')+'</b><p>在商品下点「比价」，填淘宝券后含运价和韩国门店实付价。两边同款、同量且韩国更便宜，才会出现在「值得买」。</p></div>')+
-     '<small>按 ¥1 ≈ ₩'+fmt(rate)+' 估算。网页标价不能代替柜台价，商品价格仅保存在你的设备。</small>'+actions(btn('shop:oy','查找同款','btn accent')+btn('budget','调整汇率'))+'</div>')
+     '<small>按 ¥1 ≈ ₩'+fmt(rate)+' 估算。网页标价不能代替柜台价，商品价格仅保存在你的设备。</small>'+actions(btn('bag','按店查找','btn accent')+btn('budget','调整汇率'))+'</div>')
   }
   function result(x){
     const r=summary(x);
@@ -112,7 +112,7 @@ const cmpSeoul = (() => {
     modal('同款到手价','<div class="cmp5" id="cmp5form" data-product="'+esc(id)+'">'+top+
      '<div class="cmp5save">'+link('https://s.taobao.com/search?q='+encodeURIComponent(q),'淘宝搜同款','btn mapbtn')+btn('cmp:copy:'+id,'复制搜索词')+btn('ko7sku:'+id,'出示韩文')+'</div>'+
      digits+'<small class="cmp5fine">对齐款号、色号、尺码和件数。门店价含手续费，只减已确认的退税。¥1 ≈ ₩'+fmt(rate)+'。</small>'+
-     '<div id="cmp5result" aria-live="polite">'+result(x)+'</div>'+actions(btn('cmp:set:'+id,'确认规格并保存','btn accent')+btn('cmp:all','韩国值得买'))+
+     '<div id="cmp5result" aria-live="polite">'+result(x)+'</div>'+actions(btn('cmp:set:'+id,'确认规格并保存','btn accent')+btn('product:'+id,'回到商品'))+
      '<small class="cmp5fine">可以先存一边，另一边到店补。'+(x.stamp?'本机记录于 '+esc(x.stamp)+'。':'')+(p[1]==null?'暂无参考标价。':'网页参考 '+pair(p[1])+'，不参与计算。')+'</small>'+
      (x.stamp?btn('cmp:ask:'+id,'清除此款比价','plain'):'')+
      (state.cmp?.[id]?'<small>旧版记录没有明确渠道，已从比价中排除。</small>':'')+'</div>')

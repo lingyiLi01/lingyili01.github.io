@@ -97,8 +97,8 @@ function priorityStops(){
  return '<div class="prioritystops">'+[['stay','stay',1,'三晚住宿','盐仓 · Line9 Stay','15:00 起入住　先放行李'],['rrpage','rr',1,'必逛','RR 汉南旗舰店','29 日 17:50　预留 1 小时']].map(([a,k,j,s,n,t])=>btn(a,shot(k,j)+'<span class="staytag">'+ic(k==='stay'?'home':'heart',14)+s+'</span><span class="prioritytext"><b>'+n+'</b><small lang="ko">'+(k==='stay'?'염창역 인근 숙소':'레스트앤레크레이션 한남')+'</small><small>'+t+'</small></span>','prioritytile')).join('')+'</div>'
 }
 function rrPage(){
- const s=shops.find(g=>g.id==='rr');
- modal('RR · 汉南旗舰店','<div class="rrlead"><b>12 月 29 日 17:50–18:50　必逛</b><p>Rest & Recreation 汉南店每天 11:00–20:00 营业。先试长袖和鞋，再看配饰。18:50 出门，步行约 15–25 分钟去吃韩牛牛小肠（한우곱창）。</p></div>'+story('rr',1,{skip:true})+'<div class="addr" lang="ko"><b>레스트앤레크레이션 한남 플래그십 스토어</b><br>서울 용산구 이태원로42길 56</div>'+actions(map('rr','门店地图')+btn('route:3','从现代百货出发')+link(U.shopweb5,'官网地址与时间'))+'<h3 class="spaced">店内试穿</h3>'+actions(btn('shop:rr','查看 RR 全部 '+catalog6.rr.length+' 个款色','btn accent')+btn('day:1','29 日路线'))+'<small>线上参考价可能与门店不同。若百货排队，16:40 先结账，保留 RR 的时间。</small>')
+
+ modal('RR · 汉南旗舰店',actions(btn('shop:rr',ic('bag',17)+' 本店选品与优惠','btn accent')+map('rr','门店地图'))+'<div class="rrlead"><b>12 月 29 日 17:50–18:50　必逛</b><p>Rest & Recreation 汉南店每天 11:00–20:00 营业。先试长袖和鞋，再看配饰。18:50 出门，步行约 15–25 分钟去吃韩牛牛小肠（한우곱창）。</p></div>'+story('rr',1,{skip:true})+'<div class="addr" lang="ko"><b>레스트앤레크레이션 한남 플래그십 스토어</b><br>서울 용산구 이태원로42길 56</div>'+actions(btn('route:3','从现代百货出发')+link(U.shopweb5,'官网地址与时间'))+'<small>线上参考价可能与门店不同。若百货排队，16:40 先结账，保留 RR 的时间。</small>')
 }
 function essentials(cmd){
  let [k,v]=cmd.split(':');

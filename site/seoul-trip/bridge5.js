@@ -33,7 +33,7 @@ function dispatch(cmd){
  try{
   if(cmd.startsWith('demo:')){let [,n,t]=cmd.split(':');return fTry(Number(n),t?+t:undefined)}
   if(cmd.endsWith(':back')&&cmd.startsWith('route:'))return reverseSheet(+cmd.split(':')[1]);
-  if(phraseAction7(cmd)||langAction7(cmd)||mobileAction6(cmd)||shopAction6(cmd)||handleTripShare(cmd)||fDo(cmd)||areaDo(cmd)||airportAction(cmd)||diningAction(cmd)||compareAction(cmd))return;
+  if(zoneAction8(cmd)||phraseAction7(cmd)||langAction7(cmd)||mobileAction6(cmd)||shopAction6(cmd)||handleTripShare(cmd)||fDo(cmd)||areaDo(cmd)||airportAction(cmd)||diningAction(cmd)||compareAction(cmd))return;
   return dispatchCore(cmd)
  }finally{currentCmd5=old}
 }

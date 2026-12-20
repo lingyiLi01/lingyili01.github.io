@@ -1,0 +1,60 @@
+/* The shop directory doubles as the contents page. */
+.stores8,.rack8{container-type:inline-size;--shop8:var(--tone);padding-bottom:20px}
+.stores8 .s6head{border-bottom:2px solid var(--ink6)}
+.stores8 h2{color:#195679;font:800 15px/1.5 var(--serif,serif);margin:19px 0 3px;padding-left:9px;border-left:5px solid currentColor}
+.stores8 h2~h2{color:#a52f50;margin-top:25px}
+.stores8 h2 span{font:500 12px/1.4 system-ui;white-space:nowrap;margin-left:5px}
+.s6 .store8{width:100%;display:grid;text-align:left;grid-template-columns:30% 1fr 16px;align-items:center;gap:3.5%;padding:12px 0;position:relative;border-bottom:1px solid #ded8ce;line-height:1.2}
+.store8 .shot{width:100%;height:clamp(74px,22cqw,102px);object-fit:cover;border-radius:2px;background:#efeae2}
+.store8 i{position:absolute;left:0;top:12px;color:#fff;min-width:28px;text-align:center;padding:4px;font:italic 700 14px/1 Georgia,serif}
+.store8 b{font-size:clamp(16px,5cqw,23px);line-height:1.25;letter-spacing:-.025em}
+.store8 small,.rack8 .ko7{display:block;color:#685f51;font-size:13px;line-height:1.42;margin:4px 0 0}
+.store8 .ko7{font-size:13px;margin-top:2px;color:#5d6570}
+.rack8>header,.tail8,.cap8,.about8,.ticket8 summary,.ticket8 section div,.amt8,.colors8{display:flex;align-items:center}
+.rack8>header,.cap8{justify-content:space-between;gap:3px}
+.rack8>header{border-bottom:2px solid var(--shop8)}
+.rack8 .tail8{gap:4px;color:var(--shop8);font-size:14px;min-height:43px;font-weight:650}
+.sname8{padding:15px 0 14px}
+.sname8 h1{font:800 clamp(25px,8.4cqw,41px)/1.06 Georgia,"Songti SC",serif;letter-spacing:-.035em;margin:0;width:max-content;max-width:100%;background:linear-gradient(transparent 72%,#ffe391 72%,#ffdf80 94%,transparent 94%);color:var(--ink6)}
+.sname8>span{display:block;font-size:13px;color:var(--shop8);margin-top:7px;font-weight:600}
+.ticket8{border-block:1px dashed var(--shop8);background:#fff8e2;background:color-mix(in srgb,var(--shop8) 7%,#fffefa);padding:0 11px;color:var(--shop8);margin:0;box-shadow:none;border-radius:0}
+.ticket8 summary{list-style:none;min-height:48px;gap:9px;cursor:pointer;font-size:clamp(13px,4cqw,17px);line-height:1.5;font-weight:710;padding:6px 0;color:var(--shop8)}
+.ticket8 summary::-webkit-details-marker{display:none}
+.ticket8 summary b{margin-left:auto;font-size:18px}
+.ticket8 summary svg{flex:none}
+.ticket8[open] summary b{transform:rotate(45deg)}
+.ticket8 section{border-top:1px dashed #bcb8a7;padding:14px 0 6px;line-height:1.55;font-size:14px;color:var(--ink6)}
+.ticket8 section small{color:var(--shop8);font-size:12px}
+.ticket8 section h3{font-size:16px;line-height:1.4;margin:4px 0}
+.ticket8 ol{margin:8px 0;padding-left:21px}
+.ticket8 li{margin:5px 0}
+.ticket8 section p{font-size:13px;color:#605548;line-height:1.65;margin:6px 0 0}
+.ticket8 .price{font-size:inherit;color:inherit;white-space:normal}
+.ticket8 .price span{font-size:inherit;color:inherit;white-space:nowrap}
+.ticket8 section div,.colors8{flex-wrap:wrap;gap:3px 13px}
+.ticket8 .jump8{color:var(--shop8);padding:10px 0;font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.categories8{display:grid;grid-template-columns:repeat(var(--cols8),1fr);gap:3px;padding:11px 0 7px;position:sticky;top:0;z-index:3;background:var(--paper6,#fffdf7);padding-top:max(11px,env(safe-area-inset-top))}
+.rack8 .categories8 button{text-align:center;background:#efece4;color:#353b41;min-height:42px;font-weight:650;font-size:14px;border-radius:2px}
+.rack8 .categories8 button[aria-pressed=true]{background:var(--shop8);color:white}
+.cap8{border-bottom:1.5px solid var(--shop8);color:var(--shop8);font-size:15px}
+.rack8 .about8{justify-content:flex-end;text-align:right;gap:4px;font-size:12px;min-height:42px;font-weight:550}
+.s6 .row8{display:block;position:relative;padding:15px 0;border-bottom:1px solid #dedacf}
+.s6 .row8 .s6like{right:-5px;top:7px;color:#736657}
+.s6 .row8 .s6like.is-on{color:#c0304a}
+.s6 .row8 .s6like:before{background:none;box-shadow:none}
+.s6 .pick8{display:grid;grid-template-columns:32% minmax(0,1fr);text-align:left;align-items:start;gap:4%;width:100%;color:inherit}
+.s6 .row8 .s6shot{margin:0;border-radius:2px;aspect-ratio: .89;background:#fff}
+.row8 .s6shot img{padding:5px}
+.count8{color:#fff;padding:4px 6px;background:var(--shop8);font:italic 700 clamp(15px,4.8cqw,21px)/1 Georgia,serif;position:absolute;left:0;top:0;z-index:1}
+.pick8 .rank8{display:block;color:var(--shop8);font-size:12px;letter-spacing:.045em;font-weight:750;padding-right:30px;line-height:1.5}
+.pick8 strong{display:block;font-size:clamp(15px,4.65cqw,20px);line-height:1.35;margin:3px 0;letter-spacing:-.01em;padding-right:17px}
+.pick8 .ko7{font-size:clamp(12px,3.65cqw,16px);line-height:1.38;color:#675f54;font-weight:450;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.amt8{gap:5px;line-height:1.36;flex-wrap:wrap;margin-top:6px}
+.amt8 .price,.amt8 .price span{font:700 clamp(14px,4.2cqw,18px)/1.35 system-ui;color:var(--ink6)}
+.amt8 .price span{font-weight:550}
+.amt8 small{font-size:11px;color:var(--shop8)}
+.tip8,.end8{display:block;font-size:13px;line-height:1.55;font-weight:450;color:#665f52;margin-top:6px}
+.end8{text-align:center;padding:12px 0}
+.colors8{gap:5px;margin-block:10px}
+.colors8 .btn{font-size:13px;min-height:38px}
+@media(max-width:370px){.store8 b{font-size:15px}.store8 small{font-size:12px}.rack8 .about8{font-size:11px}.sname8 h1{font-size:7.9cqw}}

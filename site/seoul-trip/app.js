@@ -50,7 +50,7 @@ const actions=(a)=>'<div class="actions">'+a+'</div>';
 const mark=id=>{let m={oy:'O<span>Y</span>',mu:'M',rr:'RR',da:'<b></b>',h:'H',clinic:'C',stay:'9',up:'银联',nfc:'M',tax:'退',tree:'H',puff:'<b></b>',clothes:'H',shoes:'H',extra:'H',soup:pic(3)};
 return '<span aria-hidden="true" class="mark '+(m[id]?'m-'+id:'m-ico')+'">'+(m[id]||ic(id,23))+'</span>'};
 const allPack=packs.reduce((a,p)=>a+p[1].length,0),count=k=>Object.values(state[k]).filter(Boolean).length;
-let today=new Date(Date.now()+9*3600000).toISOString().slice(0,10),didx=Math.min(3,Math.max(0,Math.floor((Date.parse(today)-Date.parse('2026-12-28'))/86400000))),group='oy',category=0,tab='home',copyText='',timer;
+let today=new Date(Date.now()+9*3600000).toISOString().slice(0,10),didx=Math.min(3,Math.max(0,Math.floor((Date.parse(today)-Date.parse('2026-12-28'))/86400000))),group='stores',category=0,tab='home',copyText='',timer;
 const captions={'air5:card':'购卡与充值',stay:'住宿与地暖',arrival:'放行李与入住',weather:'天气与穿衣',flight:'航班详情',tree:'圣诞村',cut:'预约洗剪',clinic:'联系诊所',transit:'交通比价',deals:'优惠活动',tax:'退税流程'};
 
 function toast(t){let el=$('#toast');if(sheet.open)sheet.querySelector('.sheetbody').append(el);else document.body.append(el);$('#toast').textContent=t;$('#toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('on'),2600)}
@@ -134,7 +134,7 @@ setInterval(()=>{if($('#next')&&!$('#next').matches(':focus-within'))$('#next').
 wireViewer();
 if(window.location){
  let dest=new URLSearchParams(window.location.search).get('view');
- if(['wish','rr','shopping'].includes(dest)){tab='bag';group=dest==='shopping'?'oy':dest}
+ if(['wish','rr','shopping','oy','da','puff','mu','clothes','shoes','extra'].includes(dest)){tab='bag';group=dest==='shopping'?'stores':dest}
  if(['28','29','30','31'].includes(dest)){didx=Number(dest)-28;tab='trip'}
  if(['photos','meals','places','transport'].includes(dest)){albumFilter={photos:0,meals:2,places:1,transport:3}[dest];tab='albums'}
 }
