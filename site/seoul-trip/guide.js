@@ -42,14 +42,16 @@ function showStop(d,j,other=false){
  const e=days[d].events[i],o=e[5],eventTitle=node?node[0]:e[1],t=node?sketchTime(d,j,node[4]):rowTime(d,i,e[0]),target=visitKeys[d][i],price=o.meal||0;
  if(k==='rr')return rrPage();
  if(k==='stay')return extra('stay');
+ if(other&&k==='hair')return extra('cut');
+ if(other&&k==='care'&&i===4)return extra('clinic');
  let lead='',act='',des=rich(detail5(d,i,e[2])),reserve='';
- if(!other&&k==='incheon'&&d===0){lead=aircard(0,true);des='到 T1 后先过入境检查，提取行李并通过海关。乘机场铁路普通列车，在金浦机场换九号线急行，先去盐仓民宿。';act+=btn('arrival','算到达时间','btn accent')+btn('route:0','机场交通')}
- if(k==='incheon'&&d===3){lead=aircard(1,true);act+=btn('node:3:3','机场午餐')}
- if(k==='hy'&&fEdited(d)){des=fMessage(d);act+=btn('runs:1','按调整后清单走')+btn('node:1:3','午餐')}else if(k==='hy'){des='12:00 地下一层水芹牛肉汤，12:45 领券，13:20 试衣，15:15 下午茶，15:50 试鞋。16:40 停止试衣，17:00 出发去 RR。';act+=btn('node:1:3','午餐')+btn('node:1:6','下午茶')}
- if(k==='oy'&&fEdited(d)){des=fMessage(d);act+=btn('runs:0','调整后清单')}else if(k==='oy'){des='弘益路 20 号，先上二楼问能否测色。若等候超过 15 分钟，直接试色。'}
- if(k==='wonton'){des='18:05 为深圳当地计划落地时间，取完行李再沿回家路线选面店，不限定餐厅。'}
+ if(!other&&k==='incheon'&&d===0){lead=aircard(0,true);des='到 T1 后先过入境检查，提取行李并通过海关。乘机场铁路普通列车，在金浦机场换九号线急行，先去盐仓民宿。';act+=btn('arrival','算到达时间','btn accent')}
+ 
+ if(k==='hy'&&fEdited(d))des=fMessage(d);
+ if(k==='oy')des=fEdited(d)?fMessage(d):'弘益路 20 号，先上二楼问能否测色。若等候超过 15 分钟，直接试色。';
+ if(k==='wonton'){lead=aircard(1,true);des='18:05 抵达深圳，取完行李再沿回家路线选面店。'}
  if(o.route!=null)act+=btn(ways5(d,i,o.route),'交通与费用');
- if(o.act&&o.act!=='tree')act+=btn(o.act,captions[o.act]);
+ if(o.act&&o.act!=='tree'&&o.act!=='flight')act+=btn(o.act,captions[o.act]);
  if(d===0&&i===1)act+=btn('air5:in','落地七步');
  if(o.say)act+=btn('mealcard:'+d+':'+i,'韩语点餐');
  if(o.deal==='tax'&&!o.shop)act+=btn('air5:out','退税与托运流程');
@@ -58,8 +60,8 @@ function showStop(d,j,other=false){
  let nav=target&&k!=='wonton'&&k!=='szbreak'?btn('atlas:'+target,ic('pin',15)+' 地图','btn mapbtn'):'';
  if(k==='arex'&&d===3)nav=btn('atlas:gimpo','金浦换乘地图','btn mapbtn');
  const shelfLink=o.shop||(k==='hy'?'clothes':'');
- if(shelfLink){lead+=actions(btn('shop:'+shelfLink,ic('bag',17)+' 本店选品与优惠','btn accent')+nav);nav=''}
- modal(eventTitle,'<strong class="copper">12 月 '+(28+d)+' 日　'+t+'</strong>'+lead+namesBlock7(d,i,k)+story(k,0,{tight:true,skip:d===3&&i===1})+'<p>'+des+'</p>'+reserve+signs7(des)+actions(fExtra(d,i)+nav+act)+(tab==='trip'?'':btn('jumpday:'+d+':'+i,'回到这段行程','plain')))
+ if(shelfLink){lead+=actions(btn('shop:'+shelfLink,ic('bag',17)+' 本店商品与优惠','btn accent')+nav);nav=''}
+ modal(eventTitle,'<strong class="copper">12 月 '+(28+d)+' 日　'+t+'</strong>'+lead+namesBlock7(d,i,k)+story(k,0,{tight:true,skip:!!o.meal||d===3&&i===1})+'<p>'+des+'</p>'+reserve+signs7(des,[eventNames7[d][i].place,eventNames7[d][i].secondPlace,eventNames7[d][i].dish])+actions(fExtra(d,i)+nav+act)+(tab==='trip'?'':btn('jumpday:'+d+':'+i,'回到这段行程','plain')))
 }
 function guideAction(cmd){
  const [op,x,y]=cmd.split(':'),d=+x,j=+y;

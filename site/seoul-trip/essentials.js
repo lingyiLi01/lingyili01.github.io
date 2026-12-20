@@ -74,10 +74,10 @@ const airlineTrips=[
 function aircard(idx,small=false){
  const [date,no,t,a,b,u,c,d,duration,url]=airlineTrips[idx];
  const airportKo=code=>'<small lang="ko">'+(code.startsWith('SZX')?'선전 바오안공항':'인천국제공항')+'</small>';
- return '<section class="boarding"><div class="airtop"><b>'+date+'</b><strong>深圳航空 · '+no+'</strong></div><div class="airbody"><div><strong>'+t+'</strong>'+a+airportKo(b)+'<small>'+b+'</small></div><div class="flyto">'+ic('plane',22)+'<small>'+duration+'</small></div><div><strong>'+u+'</strong>'+c+airportKo(d)+'<small>'+d+'</small></div></div>'+(small?btn('flight','往返航班 · 当地时间','plain'):'<p>'+(idx?'10:00 从民宿出门，预计 11:10–11:30 到 T1。预留退税、托运及安检时间，登机口以当日屏幕为准。':'出发建议 06:35 前到深圳机场。落地后先取箱子去盐仓（염창）民宿，再轻装去弘大（홍대）。')+'</p>'+actions(link(url,'班表来源')+btn('day:'+(idx?3:0),'当天行程')+(!idx?btn('arrival','落地到入住','btn accent'):'')))+'</section>'
+ return '<section class="boarding"><div class="airtop"><b>'+date+'</b><strong>深圳航空 · '+no+'</strong></div><div class="airbody"><div><strong>'+t+'</strong>'+a+airportKo(b)+'<small>'+b+'</small></div><div class="flyto">'+ic('plane',22)+'<small>'+duration+'</small></div><div><strong>'+u+'</strong>'+c+airportKo(d)+'<small>'+d+'</small></div></div>'+(small?'<span class="plain">当地时间</span>':'<p>'+(idx?'10:00 从民宿出门，预计 11:10–11:30 到 T1。预留退税、托运及安检时间，登机口以当日屏幕为准。':'出发建议 06:35 前到深圳机场。落地后先取箱子去盐仓（염창）民宿，再轻装去弘大（홍대）。')+'</p>'+actions(link(url,'班表来源')+btn(idx?'air5:out':'air5:in',idx?'退房到登机':'落地到民宿','btn accent')))+'</section>'
 }
 function flights(){
- modal('深圳往返首尔','<p>起降时间均为当地时间，首尔快 1 小时。按机票和 12 月公开班表整理，实际航站楼、柜台与登机时间以航司通知为准。</p>'+aircard(0)+aircard(1)+actions(btn('air5:in','去程分步指引')+btn('air5:out','返程分步指引'))+actions(markAt('incheon','仁川机场地图')+link(U.routeairport0,'仁川机场官网')+btn('route:0','机场交通')+btn('gallery:sz:0','深圳机场实拍')+btn('gallery:incheon:0','仁川机场实拍')))
+ modal('深圳往返首尔','<p>起降时间均为当地时间，首尔快 1 小时。按机票和 12 月公开班表整理，实际航站楼、柜台与登机时间以航司通知为准。</p>'+aircard(0)+aircard(1)+actions(markAt('incheon','仁川机场地图')+link(U.routeairport0,'仁川机场官网')+btn('route:0','机场交通')))
 }
 const arrivalText='안녕하세요! 12월 28일에 두 명이 방문할 예정입니다. 항공편은 인천공항에 13시 55분 도착 예정이고, 숙소에는 16시~17시쯤 도착할 것 같습니다. 15시부터 셀프 체크인이 가능한가요? 조금 일찍 도착하면 짐을 어디에 맡길 수 있나요? 비용도 알려 주세요. 두 침실 모두 바닥난방이 되나요? 도착 전에 난방을 켜 주실 수 있을까요? 염창역에서 엘리베이터가 있는 출구와 숙소까지 오는 길도 부탁드립니다. 감사합니다!';
 function etaClock(m){return (m>=1440?'次日 ':'')+String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
@@ -98,7 +98,7 @@ function priorityStops(){
 }
 function rrPage(){
 
- modal('RR · 汉南旗舰店',actions(btn('shop:rr',ic('bag',17)+' 本店选品与优惠','btn accent')+map('rr','门店地图'))+'<div class="rrlead"><b>12 月 29 日 17:50–18:50　必逛</b><p>Rest & Recreation 汉南店每天 11:00–20:00 营业。先试长袖和鞋，再看配饰。18:50 出门，步行约 15–25 分钟去吃韩牛牛小肠（한우곱창）。</p></div>'+story('rr',1,{skip:true})+'<div class="addr" lang="ko"><b>레스트앤레크레이션 한남 플래그십 스토어</b><br>서울 용산구 이태원로42길 56</div>'+actions(btn('route:3','从现代百货出发')+link(U.shopweb5,'官网地址与时间'))+'<small>线上参考价可能与门店不同。若百货排队，16:40 先结账，保留 RR 的时间。</small>')
+ modal('RR · 汉南旗舰店',actions(btn('shop:rr',ic('bag',17)+' 本店商品与优惠','btn accent')+map('rr','门店地图'))+'<div class="rrlead"><b>12 月 29 日 17:50–18:50　必逛</b><p>Rest & Recreation 汉南店每天 11:00–20:00 营业。先试长袖和鞋，再看配饰。18:50 出门，步行约 15–25 分钟去吃韩牛牛小肠（한우곱창）。</p></div>'+story('rr',1,{skip:true})+'<div class="addr" lang="ko"><b>레스트앤레크레이션 한남 플래그십 스토어</b><br>서울 용산구 이태원로42길 56</div>'+actions(link(U.shopweb5,'官网地址与时间'))+'<small>百货有排队时，16:40 先结账。</small>')
 }
 function essentials(cmd){
  let [k,v]=cmd.split(':');

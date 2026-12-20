@@ -12,12 +12,24 @@ const fOptional=[[7],[4,6,7],[0],[0,3]];
 const fPriority=(d,i)=>fixedStops[d].includes(i)?(d===1&&i===9?'必逛':d===1&&i===2||d===2&&i===4?'拟约':'固定'):fOptional[d].includes(i)?'可选':'推荐';
 const fClock=m=>m==null?'待定':(m>=1440?'次日 ':'')+String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 function fMinutes(v){let a=String(v).match(/(\d\d?):(\d\d)/);return a?60*Number(a[1])+Number(a[2]):null}
-function fState(d){return state.flex?.[d]||{}}
-function fSave(d,val){state.flex??={};state.flex[d]=val;save()}
+// Retain timing and skip preferences only, including when reading older saved trips.
+function paceSettings5(v={}){
+ const out={};
+ for(const key of ['mode','late','extra','lunch','exit','end','byTaxi','omit','keep']){
+  if(v?.[key]!=null)out[key]=v[key]
+ }
+ return out
+}
+function fState(d){return paceSettings5(state.flex?.[d])}
+function fSave(d,val){
+ state.flex??={};
+ for(const key of Object.keys(state.flex))state.flex[key]=paceSettings5(state.flex[key]);
+ state.flex[d]=paceSettings5(val);save()
+}
 function fPlan(d,st=fState(d)){
- const rows=days[d].events.map((e,i)=>({i,name:fNames[d][i],tag:fPriority(d,i),base:fMinutes(e[0]),t:fMinutes(e[0]),skip:false,done:!!st.done?.[i],lock:fixedStops[d].includes(i)}));
- const drop=(i,why)=>{if(!rows[i].lock&&!rows[i].done)rows[i].skip=why};
- const shift=(i,n)=>{if(!rows[i].lock&&!rows[i].done&&rows[i].base!=null)rows[i].t=rows[i].base+n};
+ const rows=days[d].events.map((e,i)=>({i,name:fNames[d][i],tag:fPriority(d,i),base:fMinutes(e[0]),t:fMinutes(e[0]),skip:false,lock:fixedStops[d].includes(i)}));
+ const drop=(i,why)=>{if(!rows[i].lock)rows[i].skip=why};
+ const shift=(i,n)=>{if(!rows[i].lock&&rows[i].base!=null)rows[i].t=rows[i].base+n};
  const delay=st.late||0,ext=st.extra||0;
  if(d===0){
   const leave=st.exit||0,rides=st.byTaxi?80:90;
@@ -56,6 +68,7 @@ function fPlan(d,st=fState(d)){
  if(st.mode==='snow')for(let i of [[7],[4],[],[0]][d])drop(i,'雨雪少走路');
  for(let i of st.omit||[])if(rows[i])drop(i,'手动跳过');
  for(let i of st.keep||[])if(rows[i]&&!(d===0&&rows[5].t>=1170))rows[i].skip=false;
+ if(d===2&&st.end!=null&&rows[5].skip)rows[6].t=rows[5].t;
  return rows
 }
 function rowTime(d,i,original,rows=fPlan(d)){
@@ -71,61 +84,61 @@ function sketchTime(d,j,v){
  return rowTime(d,i,v)
 }
 function fMessage(d,st=fState(d),rows=fPlan(d,st)){
- const hints=[];
- if(st.mode==='snow')hints.push(['先放箱子，弘益路只留两家相邻的美妆店。雪大就留在盐仓。','走地下通道进百货。16:40 开始结账，去 RR 优先打车，堵车则坐地铁。','午餐和登记都在遁村洞站一带。多留找电梯时间，回程可叫车。','优先走铁路，早餐外带。若有延误预警，提前去机场。'][d]);
- if(st.mode==='easy')hints.push(['弘大只逛一家，早吃晚饭。','取消可选停留，试完衣服在百货休息，保留 RR。','上午休息，先去遁村洞吃饭。结束后可直接回住处。','省去两段坐下吃饭的时间，饿了就近买外带。'][d]);
- if(d===0){
-  if(rows[4].skip)hints.push('晚到或放弃商圈行程，去盐仓站附近吃饭，别再折返。');
-  else if(st.exit||st.late||st.extra)hints.push('放箱约 '+fClock(rows[3].t)+'，'+fClock(rows[4].t)+' 出发。'+(rows[7].skip?'饿了先吃饭，省掉大创。':'购物前先休息半小时。'))
- }else if(d===1){
-  if(st.extra)hints.push('试衣多留 '+st.extra+' 分钟，约 '+fClock(Math.min(1000,rows[5].t+115+st.extra))+' 结束。16:40 前开始结账。');
-  if(st.late)hints.push('09:40 仍需出门去洗剪，若来不及，先联系发廊。');
-  if(st.lunch)hints.push('午餐顺延 '+st.lunch+' 分钟，减少百货停留。')
- }else if(d===2&&st.late)hints.push('最晚 12:10 动身，14:20 离开餐厅。排队太长就换快餐。');
- else if(d===3&&st.late)hints.push('10:00 出门时间保留。再晚请直接去机场。');
- hints.push([st.exit?(rows[4].skip?'今晚可在盐仓站附近吃热汤饭。':('计划 '+fClock(rows[5].t)+' 到弘大。')):'出关后填实际时间，可连算入住和抵达弘大时间。','17:00 离开百货，17:50 去 RR，18:50 步行去吃饭。','14:20 离开餐厅，14:40 到诊所登记，15:00 拟约。','10:00 带箱出门，预计 11:10–11:30 到 T1。14:55 起飞。'][d]);
- return hints.join(' ')
+ if(d===0)return rows[4].skip?'今天留在盐仓（염창）休息。':'约 '+fClock(rows[3].t)+' 到民宿，'+fClock(rows[4].t)+' 出发去弘大（홍대）。';
+ if(d===1)return fClock(rows[1].t)+' 出门，16:40 前结账，17:00 去汉南洞（한남동）。';
+ if(d===2){
+  if(st.end!=null)return (rows[5].skip?'':fClock(rows[5].t)+' 吃晚饭，')+fClock(rows[6].t)+' 回盐仓（염창）。';
+  return fClock(rows[1].t)+' 动身，14:20 离开餐厅，14:40 到诊所登记。'
+ }
+ return '10:00 带行李出门，预计 11:10–11:30 到仁川机场（인천공항）T1。'
 }
 function fEdited(d){let s=fState(d);return !!(s.late||s.mode||s.extra||s.lunch||s.exit||s.end||s.omit?.length||s.keep?.length)}
 function fToolbar(d){
- const r=fPlan(d),n=r.filter(x=>x.skip).length;
- return '<div class="flowstrip">'+btn('flow:'+d,ic('clock',17)+(fEdited(d)?' 已调整 · '+n+' 项跳过':' 调整节奏'),'fedit')+btn('runs:'+d,'逐站清单','frun')+btn('myhome',ic('home',17)+' 回民宿','frun')+'</div>'+(fEdited(d)?'<p class="fchange">'+fMessage(d)+'</p>':'')
+ return btn('flow:'+d,ic('clock',16)+' 调整行程','mini6')
 }
 function stopLine7(d,x){
- if(d===0&&x.i===2&&x.at===835&&x.name.startsWith('已到仁川'))return koLine7('인천공항 · 수하물 찾는 곳');
+ if(x.ko)return koLine7(x.ko);
  if(d===0&&x.i===2&&fState(0).byTaxi)return koLine7('일반택시 → 염창역 인근 숙소');
  return koLine7(eventNames7[d][x.i].ko)
 }
-function fPreviewRows(d,rows,editable){
- return '<div class="frows">'+rows.map(x=>'<div class="frow '+(x.skip?'miss':'')+'">'+btn('node:'+d+':'+x.i,'<span>'+ (x.t==null?days[d].events[x.i][0]:fClock(x.t))+'</span><span><strong>'+esc(x.name)+'</strong>'+stopLine7(d,x)+'<small>'+(x.done?'已完成':x.skip||x.tag+(d===0&&x.i<2?' · 深圳时间':x.base!==x.t&&x.base!=null?' · 原 '+fClock(x.base):''))+'</small></span>','frowmain')+(editable&&!x.done&&fCanDrop(d,x.i)&&!(d===0&&rows[4].skip)?btn('fo:'+d+':'+x.i,x.skip?'恢复':'跳过','plain'):editable?'<span class="fpin">'+(x.done?'完成':x.skip?'已省略':x.tag)+'</span>':x.skip?'<span class="fpin">已省略</span>':btn('fdone:'+d+':'+x.i,x.done?'已完成':'完成',x.done?'btn mapbtn':'btn'))+'</div>').join('')+'</div>'
+function fPreviewRows(d,rows){
+ if(d===0&&rows[4].skip)return '';
+ const choices=rows.filter(x=>fCanDrop(d,x.i)).map(x=>{
+  const label=x.t==null?days[d].events[x.i][0]:fClock(x.t);
+  return '<div class="frow '+(x.skip?'miss':'')+'"><div class="frowmain"><span>'+esc(label)+'</span><span><strong>'+esc(x.name)+'</strong>'+stopLine7(d,x)+'</span></div>'+btn('fo:'+d+':'+x.i,x.skip?'恢复':'跳过','plain',(x.skip?'恢复':'跳过')+x.name)+'</div>'
+ });
+ return choices.length?'<h3>可选停留</h3><div class="frows">'+choices.join('')+'</div>':''
 }
 function fCanDrop(d,i){return [[6,7],[0,4,6,7],[0,5],[0,3]][d].includes(i)}
-function fShow(d,run=false){
+function fShow(d){
  const s=fState(d),rows=fPlan(d);
  let pick=(name,val,n)=>btn('fset:'+d+':'+name+':'+val,n,'fopt '+((s[name]||0)===val?'active':''));
  let series=(name,values)=>'<div class="fopts">'+values.map(v=>pick(name,v,v?'+'+v+' 分钟':'按原计划')).join('')+'</div>';
- const pace='<h3>怎么走更舒服</h3><div class="fopts">'+pick('mode',0,'原路线')+pick('mode','easy','我累了')+pick('mode','snow','雨雪少走路')+'</div>'+
+ const pace='<h3>行程节奏</h3><div class="fopts">'+pick('mode',0,'原路线')+pick('mode','easy','轻松逛')+pick('mode','snow','雨雪少走路')+'</div>'+
  '<h3>'+(d===0?'放好行李再歇会':'起晚了，晚点开始')+'</h3>'+series('late',[0,15,30,60])+
  (d<2?'<h3>'+(d===1?'百货试衣再逛一会':'欧利芙洋（올리브영）多逛一会')+'</h3>'+series('extra',[0,15,30,45,60]):'')+
  (d===1?'<h3>发廊晚结束，推迟午餐</h3>'+series('lunch',[0,15,30,45]):'')+
  (d===0?btn('arrival','按实际出关时间安排','btn accent'):d===2?'<label class="end5">实际离开诊所的时间<input id="clinicEnd" type="time" value="'+(s.end?fClock(s.end):'')+'"></label>'+btn('fend','安排晚饭和回程','btn accent'):'');
- modal('12 月 '+(28+d)+' 日 · '+(run?'逐站清单':'调整节奏'),'<div class="fmodal">'+(run?actions(btn('flow:'+d,'改时间或跳过','btn accent')+btn('myhome','回民宿')):'<small>点选即保存，只调整这一天。航班、预留预约和 RR 时间不动。切换模式会清除手动跳过。</small>'+pace)+'<p class="fchange">'+fMessage(d)+'</p>'+(d===0&&rows[4].skip?actions(btn('din:bean','盐仓站 · 豆芽汤饭','btn accent')+btn('din:rice','盐仓站 · 宝承会馆')):'')+fPreviewRows(d,rows,!run)+actions(btn('day:'+d,'查看当天行程','btn accent')+btn('freset:'+d,'恢复原计划')+btn('myhome','回民宿'))+'</div>')
+ modal('12 月 '+(28+d)+' 日 · 调整行程','<div class="fmodal">'+pace+'<p class="fchange">'+fMessage(d,s,rows)+'</p>'+fPreviewRows(d,rows)+
+  actions(btn('close','收起','btn accent')+(fEdited(d)?btn('freset:'+d,'恢复原计划'):''))+'</div>')
 }
-function fUpdate(d,s,run=false){
- const y=sheet.scrollTop||0;fSave(d,s);render(true);fShow(d,run);sheet.scrollTop=y;
+function fUpdate(d,s){
+ const y=sheet.scrollTop||0;fSave(d,s);render(true);fShow(d);sheet.scrollTop=y;
 }
 function fDo(c){
- const [op,ds,k,v]=c.split(':'),d=Number(ds),s={...fState(d)};
- if(op==='flow'||op==='runs')fShow(d,op==='runs');
- else if(op==='fset'){s[k]=isNaN(Number(v))?v:Number(v);if(k==='mode'){s.keep=[];s.omit=[]}fUpdate(d,s)}
+ const [op,ds,k,v]=c.split(':'),d=Number(ds);
+ if(!['flow','fset','fo','freset','fend','fexit'].includes(op))return false;
+ if(!['fend','fexit'].includes(op)&&(!Number.isInteger(d)||d<0||d>3))return false;
+ const s=fState(d);
+ if(op==='flow')fShow(d);
+ else if(op==='fset'){if(!['mode','late','extra','lunch'].includes(k))return false;s[k]=isNaN(Number(v))?v:Number(v);if(k==='mode'){s.keep=[];s.omit=[]}fUpdate(d,s)}
  else if(op==='fo'){
   const i=+k;if(!fCanDrop(d,i))return toast('为保留关键行程，建议直接选回民宿。'),true;
   const had=fPlan(d)[i].skip;
   s.omit=(s.omit||[]).filter(x=>x!==i);s.keep=(s.keep||[]).filter(x=>x!==i);
   if(had)s.keep.push(i);else s.omit.push(i);
   fUpdate(d,s)
- }else if(op==='fdone'){s.done={...s.done,[k]:!s.done?.[k]};fUpdate(d,s,true)}
- else if(op==='freset')fUpdate(d,{done:s.done});
+ }else if(op==='freset')fUpdate(d,{});
  else if(op==='fend'){
   const m=fMinutes($('#clinicEnd').value);
   if(m==null||m<900||m>1379)toast('请选择 15:00 至 22:59 的时间');else fUpdate(2,{...fState(2),end:m});
@@ -140,57 +153,44 @@ function fReal(now=Date.now()){
  let t=new Date(now+32400000),day=(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())-Date.UTC(2026,11,28))/864e5;
  return {day,min:t.getUTCHours()*60+t.getUTCMinutes()}
 }
+// Compare on the Seoul clock. Flight departure and arrival labels retain the airport's local time.
+function fActions5(d){
+ const rows=fPlan(d).filter(x=>!x.skip&&x.t!=null).map(x=>({...x,at:x.t+(d===0&&x.i<2?60:0)}));
+ if(d===0)rows.push({i:2,at:835,name:'仁川落地，取行李',ko:'인천공항 · 수하물 찾는 곳'});
+ if(d===1)rows.push({i:8,at:1000,name:'现代百货结账',ko:'더현대 서울 · 계산대'});
+ if(d===2)rows.push({i:3,at:860,name:'离开餐厅去诊所',ko:'둔촌셀로디피부과의원'});
+ if(d===3)rows.push({i:4,at:1145,name:'预计抵达深圳宝安',ko:'선전 바오안 국제공항',local:true});
+ return rows.sort((a,b)=>a.at-b.at)
+}
 function fLive(d,min){
- const all=fPlan(d),lastDone=all.reduce((n,a)=>a.done?Math.max(n,a.i):n,-1);
- const ap=all.filter(a=>!a.skip&&a.i>lastDone&&a.t!=null).map(x=>({...x,at:x.t+(d===0&&x.i<2?60:0)}));
- let current=ap.filter(x=>x.at<=min).pop(),next=ap.find(x=>x.at>min);
- if(d===0&&lastDone<2&&min>=835&&min<(fState(0).exit||910)){current={i:2,name:'已到仁川？先取行李',at:835};next=ap.find(x=>x.i>=2&&x.at>min)}
- if(d===3&&min>=1145){current=null;next=null}
- return {current,next}
+ const ap=fActions5(d);
+ return {current:ap.filter(x=>x.at<=min).pop(),next:ap.find(x=>x.at>min)}
 }
 function fBoard(d,min,preview=false){
- const {current:a,next:b}=fLive(d,min),target=b||a;const f=currentCast(d),key=target&&visitKeys[d][target.i];
- const label=preview?'模拟时间':'首尔时间',title=a?a.name:b?'准备出发':d===3?'旅途结束':'今天安排已完成';
- let hint='',act='';
- if(target){
-  const i=target.i,j=days[d].events[i][5].route,travel=j!=null?j:(a&&days[d].events[a.i][5].route);
-  const homebound=(d===0&&i===9)||(d===2&&i===6)||(d===1&&i===11);
-  act+=btn('node:'+d+':'+i,'查看'+(b?'下一站':'安排'),'btn accent');
-  if(homebound)act+=btn('myhome','回民宿','btn mapbtn');
-  else if(key&&!(d===0&&i===1))act+=btn('atlas:'+key,'地图导航','btn mapbtn');
-  if(travel!=null){const [,,lo,hi,,tax]=journeys[travel],r=journeys[travel];
-   hint='<small>两人乘车估算</small><div class="frate">地铁或巴士 '+r[1]+' 分 '+range(lo,hi)+'</div><div class="frate">出租车 '+r[4]+' 分 '+range(tax,r[6])+'</div>';
-  }
+ const {current,next}=fLive(d,min);
+ let x=current?.at===min?current:next,day=d;
+ if(!x&&d===2&&fState(2).end==null){
+  const eat=!fPlan(2)[5].skip;
+  x={i:eat?5:6,at:null,name:eat?'本粥晚餐':'回盐仓',ko:eat?'본죽 · 둔촌동역':'염창역'}
  }
- if(d===0&&min>=635&&min<fPlan(0)[3].t&&!fState(0).done?.[3])act=btn('air5:in','落地分步指引','btn accent')+btn('arrival','重算到达时间');
- if(d===0&&min>=fPlan(0)[3].t&&fPlan(0)[4].skip)act=btn('din:bean','盐仓附近吃什么','btn accent')+btn('myhome','回民宿');
- if(d===3&&min<895)act=btn('air5:out','返程分步指引','btn accent')+btn('flight','航班详情');
- if(d===2&&a?.i===4&&!fState(2).end)act=btn('flow:2','输入结束时间','btn accent')+btn('node:2:5','晚饭选项');
- return '<div class="live5"><div class="fliveTop"><span>12.'+(d+28)+' · '+label+' '+fClock(min)+'</span>'+btn('weather:'+d,skyIcon(f.type)+f.lo+'° ~ '+f.hi+'°','fSky')+'</div><strong class="fhero">'+esc(title)+'</strong>'+(a?stopLine7(d,a):'')+
- (b?'<div class="fnext"><span>下一站　'+esc(b.name)+stopLine7(d,b)+'</span><b>'+fClock(b.at)+'</b></div>':'')+
- (d===0&&min<635?'<small>深圳时间 '+fClock((min+1380)%1440)+' · 航班 09:35 从深圳起飞</small>':'')+
- (d===3&&min>=895?'<small>计划 18:05 抵达深圳，按深圳当地时间。</small>':'')+
- (d===2&&min>=800&&min<880?'<p>14:20 离开餐厅，预留 20 分钟到诊所。</p>':'')+
- (d===1&&min>=900&&min<1020?'<p>16:40 开始结账，17:00 出发去 RR。</p>':'')+
- (a&&d===1&&a.i===9?'<p>18:50 离店，步行约 15–25 分钟。</p>':'')+
- hint+'<div class="fopts">'+act+btn('flow:'+d,'调整节奏','btn')+'</div></div>'
+ if(!x&&d<3)x=fActions5(++day)[0];
+ if(!x)return '';
+ const local=x.local||(day===0&&x.i<2);
+ const when=x.at==null?'面诊结束后':(day===d?'':'明天 ')+(local?'深圳':'首尔')+' '+fClock(x.at-(local?60:0));
+ return '<div class="live5"><div class="fliveTop"><span>'+(day===d&&x.at===min?'现在':'下一步')+' · '+when+'</span></div><strong class="fhero">'+esc(x.name)+'</strong>'+stopLine7(day,x)+'</div>'
 }
 function fToday(){
- let {day:d,min}=fReal();
- if(d<0||d>3)return '';
- return fBoard(d,min)+'<small class="footnote fcaption">根据计划时间推算，未跟踪你的位置。</small>'
+ const {day:d,min}=fReal();
+ return d<0||d>3?'':fBoard(d,min)
 }
 function fTry(d,min){
  if(!Number.isInteger(min))min=[841,977,806,602][d];
- modal('试走当天行程','<small>选首尔时间，看当时的提示。试走不影响手机时间，调整行程会保留。</small><div class="fopts fdates">'+days.map((_,i)=>btn('demo:'+i,'12.'+(i+28),'fopt '+(d===i?'active':''))).join('')+'</div><label class="ftimelabel">模拟首尔时间 <input type="time" id="ftest" data-d="'+d+'" value="'+fClock(min)+'"></label><div id="fresult">'+fBoard(d,min,true)+'</div>'+actions(btn('day:'+d,'当天行程')+btn('myhome','回民宿')+btn('air5:help','紧急求助')))
+ modal('时间预览','<label class="ftimelabel">首尔时间 <input type="time" id="ftest" data-d="'+d+'" value="'+fClock(min)+'"></label><div id="fresult">'+fBoard(d,min,true)+'</div>')
 }
 document.addEventListener('input',e=>{if(e.target.id==='ftest'&&e.target.value)$('#fresult').innerHTML=fBoard(+e.target.dataset.d,fMinutes(e.target.value),true)});
 function fExtra(d,i){
- let a='';
- if(d===0&&i===2)a=btn('air5:in','落地七步','btn accent');
- if(d===3&&(i===1||i===2))a=btn('air5:out','返程六步','btn accent');
- if((d===0&&[3,9].includes(i))||(d===2&&i===6)||(d===1&&i===11))a=btn('myhome','回民宿','btn mapbtn');
- return a+mealOptions(d,i)
+ // The detail already links the airport guide, address and route where appropriate.
+ return mealOptions(d,i)
 }
 function stayTime5(){
  const s=fState(0),r=fPlan(0);
@@ -200,7 +200,7 @@ function stayTime5(){
 function saveTime5(v){
  if(!/^\d\d:\d\d$/.test(v))return '';
  let m=fMinutes(v),start=Math.max(1030,Math.max(900,m+70)+30),end=Math.max(1030,Math.max(900,m+90)+30);
- return '<div class="etarow"><span>到弘大 · 铁路后转巴士</span><b>'+fClock(start+25)+'–'+fClock(end+40)+'</b></div><small>先入住，休息半小时再出门。'+(end+40>=1170?'晚到就留在盐仓用餐。':end+40>1075?'如果时间紧，优先两家美妆店，大创可跳过。':'先逛弘益路。')+' 应用到行程时按较晚时间预留车程。</small>'+actions(btn('fexit:rail','按铁路调整','btn accent')+btn('fexit:taxi','按出租车调整'))
+ return '<div class="etarow"><span>到弘大 · 铁路后转巴士</span><b>'+fClock(start+25)+'–'+fClock(end+40)+'</b></div><small>先入住，休息半小时再出门。'+(end+40>=1170?'晚到就留在盐仓用餐。':end+40>1075?'如果时间紧，优先两家美妆店，大创可跳过。':'先逛弘益路。')+'</small>'+actions(btn('fexit:rail','按铁路调整','btn accent')+btn('fexit:taxi','按出租车调整'))
 }
 function fTick(){
  let live=$('#ftoday');

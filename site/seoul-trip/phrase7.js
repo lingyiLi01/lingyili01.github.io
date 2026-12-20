@@ -88,10 +88,10 @@ const phraseBook7=(()=>{
  function page(){
   section=0;term='';
   return '<section class="p7"><header><h1>旅行常用语 <em>50</em></h1>'+btn('air5:help','紧急求助','p7sos')+'</header>'+
-   '<p>听韩语，或点句子出示中韩英大字卡。</p>'+
+
    '<div class="p7top"><input id="p7query" type="search" autocomplete="off" enterkeyhint="search" maxlength="64" aria-label="搜索全部 50 句" placeholder="搜 50 句 · 厕所、地铁、公交、退税"><div class="p7nav" role="group" aria-label="选择场景">'+
    groups.map(([name],i)=>'<button type="button" aria-pressed="'+(i===section)+'" data-cmd="p7group:'+i+'">'+name+'</button>').join('')+'</div></div>'+
-   '<div id="p7list">'+words()+'</div><small>发音使用设备语音。没有对应语音时，可直接给对方看大字卡。</small></section>'
+   '<div id="p7list">'+words()+'</div></section>'
  }
  function update(){
   const l=$('#p7list');if(!l)return;

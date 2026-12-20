@@ -1,0 +1,31 @@
+/* 照片保持原始比例，图注置于图片之外。 */
+#sheet .a5 .a5visual{display:block;width:100%;height:auto;max-height:none;background:transparent;border-radius:0;padding:0}
+#sheet .a5 .a5visual .shot{display:block;width:100%;height:auto;max-height:49vh;max-height:49dvh;object-fit:contain;background:#f3efe9;border-radius:8px}
+#sheet .a5 .a5visual span{position:static;max-width:none;color:var(--muted);border-radius:0;background:transparent;padding:7px 0 1px;line-height:1.5}
+#sheet .a5 .a5bar{gap:12px}
+#sheet .a5 .a5bar b{text-align:right}
+#sheet .a5 .a5index .a5row{width:100%;gap:11px;min-width:0}
+#sheet .a5line{flex:1;min-width:0;font-weight:650}
+#sheet .a5line small{font-weight:400}
+#sheet .a5 .a5endbar .btn{min-height:44px}
+#sheet .a5 .a5endbar .a5main{background:var(--tone);border-color:var(--tone)}
+.strip.strip9,#sheet .strip.strip9,#sheet .din-photo .strip.strip9{
+ display:flex;gap:12px;align-items:stretch;width:100%;max-width:100%;height:auto;overflow-x:auto;overflow-y:hidden;
+ scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:0
+}
+.strip.strip9::-webkit-scrollbar{display:none}
+.strip.strip9 .tile{
+ display:flex;flex-direction:column;align-items:center;justify-content:space-between;scroll-snap-align:start;flex:0 0 100%;
+ width:100%;max-width:100%;margin:0;padding:0;border:0;border-radius:0
+}
+.strip.strip9 .tile .shot{
+ display:block;width:100%;height:clamp(168px,70vw,323px);max-height:46vh;max-height:46dvh;
+ object-fit:contain;background:#f3efe9;border-radius:8px;transform:none
+}
+.strip.strip9.tight .tile .shot{height:clamp(158px,65vw,300px)}
+.strip.strip9 .caption9{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ width:100%;font-size:12px;line-height:1.6;padding:5px 0;color:var(--muted)
+}
+.strip.strip9 .caption9 b{font-variant-numeric:tabular-nums;color:var(--tone);font-weight:650}
+#viewer #thumbrack img{object-fit:contain;background:#f3efe9;border-radius:4px}

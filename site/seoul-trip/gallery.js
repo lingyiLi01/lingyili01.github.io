@@ -1,6 +1,6 @@
 "use strict";
 const places={
-seoul:['冬日首尔','南山的塔尖是首尔天际线的标记。从暖粉色落日到雪后街景，这组城市照片是四天的开场，不额外安排景点。'],
+seoul:['冬日首尔','南山的塔尖是首尔天际线的标记。'],
 stay:['盐仓 · 九号线民宿','这三晚都住在盐仓。两人各住一间卧室，有餐桌和独立厨房，晚归可以把打包的粥带回来。房源列有暖气，地暖和温控还要向房东确认。'],
 y:['盐仓站周边','机场大路沿线有汤饭店、饭卷店和便利店。九号线急行停靠这里，坐地铁到汝矣岛很方便。实拍中的出口只用于认站，回家看房东给的路线。'],
 hong:['弘大商圈','弘益路的彩妆店、饰品摊和服装店挨得很近，天黑后招牌会陆续亮起。三家美妆店都在这条路上，走一小段就能比价。'],
@@ -14,14 +14,14 @@ fashion:['现代百货 · 衣服和鞋','这里收录女装、牛仔单品、球
 han:['汉江镇 · 汉南洞','从汉江镇站出来，缓坡和小巷里藏着独立设计师店、买手店和咖啡馆。往梨泰院走时，挑两三扇喜欢的橱窗就够了。'],
 rr:['RR · 汉南旗舰店','纯白陈列空间里能一起比较短上衣、帽子和针织配饰。先试最常穿的两种尺码，抬手看衣长，再和自己的外套搭配。'],
 it:['梨泰院','主街两侧分出许多有坡度的小巷，入夜后餐吧和商铺亮起灯来。晚饭前后走一小段就很有气氛，回程沿大路去地铁站。'],
-dun:['遁村洞站周边','江东区的住宅和商业街区，参鸡汤店和诊所都在这一带。相册能帮你认周围路口，去诊所请按二号口和商场内的楼层指引走。'],
-care:['Cellody · 江东遁村店','这家诊所在商场三楼。相册选了前台标志、等候区、咨询室和走廊，方便到店核对环境。预约是否成功以诊所回复为准。'],
+dun:['遁村洞站周边','江东区的住宅和商业街区，参鸡汤店和诊所都在这一带。去诊所请按二号口和商场内的楼层指引走。'],
+care:['Cellody · 江东遁村店','这家诊所在商场三楼。预约是否成功以诊所回复为准。'],
 sz:['深圳宝安机场','蜂巢状天花板和大片玻璃是候机楼的特色。出发和回程都按深圳当地时间看表，值机柜台及登机口请看当天航班屏。'],
-incheon:['仁川国际机场','弧形屋顶下是宽阔的值机大厅，下方交通中心连接机场铁路。这组照片供辨认建筑和分区，具体航站楼和柜台以航司通知为准。'],
+incheon:['仁川国际机场','弧形屋顶下是宽阔的值机大厅，下方交通中心连接机场铁路。航站楼和柜台以航司通知为准。'],
 arex:['仁川机场铁路','从仁川到盐仓要在金浦机场换九号线。普通列车停靠金浦机场，认准站台的停站表，别坐直达首尔站的列车。'],
 gimpo:['金浦机场站','连接机场铁路与地铁九号线的换乘站。两次经过都只换车，拖着行李看电梯和线路编号，不用走去航空值机大厅。'],
 gong:['孔德站','从汝矣岛去汉南洞会经过这个换乘站。站内交汇的线路较多，去汉江镇跟六号线，回程往汝矣岛跟五号线。'],
-park:['奥林匹克公园站','从盐仓坐九号线急行到这里换五号线，再坐一站到遁村洞。周边照片用来辨认街区，这次只在站内换乘。'],
+park:['奥林匹克公园站','从盐仓坐九号线急行到这里换五号线，再坐一站到遁村洞。'],
 szbreak:['肠粉和豆浆','薄薄的米浆蒸熟后卷起，淋一勺豉油，夹蛋更香。出发早，吃一碟热肠粉再配豆浆就好。'],
 snack:['紫菜包饭和饮料','紫菜裹着米饭和黄萝卜，切段后两人很方便分着吃。照片是落地后的备选午餐，机上餐以航班实际供应为准。'],
 pork:['弘大 · 土豆猪骨汤','这道韩式热锅以带骨猪肉为主，土豆和蔬菜吸满汤汁。先分大块骨肉，喜欢锅底焦香的话再留一点汤炒饭。'],
@@ -39,8 +39,7 @@ wonton:['深圳 · 鲜虾云吞面','从首尔回来，用一碗清汤细面收�
 const shotRoute=[['szbreak','snack','arex','stay','y','oy','mu','da','pork','hong'],['bean','yw','hair','celery','hy','fashion','coffee','fashion','han','rr','beef','it'],['roll','dun','chicken','care','care','porridge','y'],['rice','arex','incheon','airportFood','wonton']];
 const mealNames={szbreak:'早餐',snack:'午餐备选',pork:'晚餐',bean:'早餐',celery:'午餐',coffee:'下午茶',beef:'晚餐',roll:'早餐',chicken:'午餐',porridge:'晚餐',rice:'早餐',airportFood:'午餐',wonton:'落地晚餐'};
 const groupKeys=[['seoul','stay','y','hong','oy','mu','da','yw','hair','hy','fashion','han','rr','it','dun','care'],Object.keys(mealNames),['sz','incheon','arex','gimpo','gong','park']];
-const albumTags=['全部','逛街与住宿','每餐实拍','机场与换乘','28 日','29 日','30 日','31 日'];
-let albumFilter=0,shownGallery=null;
+let shownGallery=null;
 const photoCount=Object.values(pictures).flat().length;
 function imageRef(p){return typeof embeddedPhotos==='undefined'?'photos/'+p.id+'.webp':embeddedPhotos[p.id]}
 function shot(k,i=0,cl='',fast=false){
@@ -48,9 +47,12 @@ function shot(k,i=0,cl='',fast=false){
  return '<img class="shot '+cl+'" alt="'+esc(p.title)+'" decoding="async" '+(fast?'fetchpriority="high"':'loading="lazy"')+' src="'+imageRef(p)+'">';
 }
 function strip(k,offset=0,tight=false){
- if(!pictures[k])return '';
- let a=pictures[k],steps=({celery:[0,1,3],pork:[0,1,3],coffee:[0,1,3],szbreak:[0,4,1],airportFood:[0,1,3]})[k]||[offset,offset+1,offset+2].map(j=>j%a.length);
- return '<div class="strip'+(tight?' tight':'')+'">'+steps.map((j,num)=>btn('gallery:'+k+':'+(num===2?offset:j),shot(k,j)+(num===0?'<span class="kind">'+esc(a[j].kind)+'</span>':num===2?'<span class="tally">'+ic('camera',16)+' '+a.length+' 张</span>':''),'tile','打开'+places[k][0]+'相册'+(num===2?'，共'+a.length+'张':'，第'+(j+1)+'张，共'+a.length+'张'))).join('')+'</div>';
+ const a=pictures[k];if(!a?.length)return '';
+ const n=a.length;
+ return '<div class="strip strip9'+(tight?' tight':'')+'">'+a.map((_,z)=>{
+  const i=((offset+z)%n+n)%n,p=a[i];
+  return btn('gallery:'+k+':'+i,shot(k,i,'',z===0)+'<span class="caption9"><span>'+esc(p.kind)+'</span><b>'+(z+1)+' / '+n+'</b></span>','tile','放大'+p.title+'，第'+(z+1)+'张，共'+n+'张')
+ }).join('')+'</div>'
 }
 function story(k,i=0,opts={}){
  if(!pictures[k])return '';
@@ -66,26 +68,12 @@ function visitStory(d,i){
  return story(k,offset,{skip,label,tight:skip||['arex','y','hong','yw','han','it','dun','incheon'].includes(k)})
 }
 function shopStory(k){return story(({clothes:'fashion',shoes:'fashion',extra:'hy',puff:'da'})[k]||k,k==='shoes'?1:0,{tight:true})}
-function albumFood(k,d){
- if(!mealNames[k])return '';
- const j=shotRoute[d].indexOf(k),o=days[d].events[j][5];
- return '<div class="mealvalue">'+(k==='snack'?'落地备选 · 两人 ':'两人约 ')+pair(k==='snack'?16000:o.meal)+'</div>'
-}
-function galleryCard(k){
- const meal=mealNames[k],d=shotRoute.findIndex(row=>row.includes(k)),n=pictures[k].length;
- return '<article class="photocard">'+btn('gallery:'+k+':0',shot(k)+'<span class="tagline">'+ic('camera',16)+n+' 张</span><span class="kind">'+esc(pictures[k][0].kind)+'</span>','cardshot','查看'+places[k][0]+'的'+n+'张实拍')+'<div class="phtext">'+(meal?'<small>12 月 '+(d+28)+' 日　·　'+meal+'</small>':'')+'<h3>'+btn('gallery:'+k+':0',places[k][0]+' '+ic('arrow',16),'')+'</h3>'+koLine7(photoNames7[k])+'<p>'+places[k][1]+'</p>'+albumFood(k,d)+'<div class="phbuttons">'+mealOptionsForPhoto(k)+btn('gallery:'+k+':0','看相册','btn accent')+(d>=0?btn('day:'+d,'当天行程'):'')+(k==='rr'?btn('rrpage','RR 必逛'):'')+(k==='stay'?btn('stay','民宿资料'):stops[k]?map(k):'')+'</div></div></article>'
-}
-function albumPage(){
- let keys=albumFilter===0?groupKeys.flat():albumFilter<4?groupKeys[albumFilter-1]:Array.from(new Set(shotRoute[albumFilter-4].concat([['sz','incheon','gimpo'],['gong'],['park'],['gimpo','sz']][albumFilter-4])));
- keys=keys.filter(k=>pictures[k]);
- return head('旅行相册',keys.length+' 组 · '+keys.reduce((n,k)=>n+pictures[k].length,0)+' 张实拍',btn('home',ic('home',16)+' 首页'))+'<div class="filters"><div class="filterscroll">'+albumTags.map((a,i)=>btn('albums:'+i,a,'chip '+(albumFilter===i?'active':''))).join('')+'</div></div><p class="photohelp">点照片放大，左右滑动翻页。其他分店标“品牌参考”，其他店的相同菜式标“同款菜品”。</p><div class="photoindex">'+keys.map(galleryCard).join('')+'</div>'
-}
 function openPhoto(k,start=0){
  const a=pictures[k],box=$('#viewer');if(!a||!box)return;
  const i=(Number(start)+a.length)%a.length,p=a[i],isNew=!box.open||shownGallery?.k!==k;
  shownGallery={k,i};
  if(isNew){
- box.innerHTML='<div class="viewtop"><h2 id="viewtitle">'+places[k][0]+koLine7(photoNames7[k])+'</h2>'+btn('dismissphoto',ic('close',22),'round','关闭相册')+'</div><div class="viewbody"><div id="photoCanvas"></div><div class="flipper">'+btn('flip:-1',ic('arrow',18)+'上一张','btn back')+'<b aria-live="polite" id="num"></b>'+btn('flip:1','下一张'+ic('arrow',18))+'</div><div id="thumbrack">'+a.map((p,j)=>btn('gallery:'+k+':'+j,shot(k,j),'mini','第'+(j+1)+'张 · '+p.title)).join('')+'</div><div id="viewnote"></div><p class="aboutplace">'+places[k][1]+'</p></div>';
+ box.innerHTML='<div class="viewtop"><h2 id="viewtitle">'+places[k][0]+koLine7(photoNames7[k])+'</h2>'+btn('dismissphoto',ic('close',22),'round','关闭大图')+'</div><div class="viewbody"><div id="photoCanvas"></div><div class="flipper">'+btn('flip:-1',ic('arrow',18)+'上一张','btn back')+'<b aria-live="polite" id="num"></b>'+btn('flip:1','下一张'+ic('arrow',18))+'</div><div id="thumbrack">'+a.map((p,j)=>btn('gallery:'+k+':'+j,shot(k,j),'mini','第'+(j+1)+'张 · '+p.title)).join('')+'</div><div id="viewnote"></div></div>';
  if(!box.open){box.showModal();document.body.classList.add('locked')}
  }
  const stage=$('#photoCanvas');

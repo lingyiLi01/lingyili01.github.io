@@ -73,7 +73,7 @@ const mallGroups=[
       ],
       [
         "Nike Quest 7 女款跑鞋",
-        99000,
+        84100,
         "B2 · IM9291-004，穿常用袜子试，脚趾前留一点空间。",
         "https://www.nike.com/kr/t/%ED%80%98%EC%8A%A4%ED%8A%B8-7-%EC%97%AC%EC%84%B1-%EB%A1%9C%EB%93%9C-%EB%9F%AC%EB%8B%9D%ED%99%94-Wfz4vY4W/IM9291-004"
       ]

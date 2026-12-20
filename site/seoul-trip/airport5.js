@@ -1,5 +1,5 @@
 "use strict";
-// 机场卡按实际操作顺序编排。进度和行程打卡独立，随时可以回看。
+// 机场卡按实际操作顺序编排。索引与前后页都直接定位到同一项。
 const air5Data=(()=>{
  const href={
   entry:['电子入境申报','https://www.e-arrivalcard.go.kr/portal/guide/eacGuide.do?locale=CH'],
@@ -82,32 +82,19 @@ const air5Data=(()=>{
 function air5Sources(list){
  return '<div class="a5sources">'+list.map(k=>{const [title,url]=air5Data.href[k];return link(url,title+' ↗','a5src')}).join('')+'</div>'
 }
-function air5Status(dir){
- const n=air5Data.steps[dir].length;
- if(!state.air5||typeof state.air5!=='object')state.air5={};
- if(!Array.isArray(state.air5[dir])||state.air5[dir].length!==n){
-  const last=state.air5[dir];
-  state.air5[dir]=Array.from({length:n},(_,i)=>last?.[i]===true)
- }
- return state.air5[dir]
-}
 function air5Say(zh,ko){
  return '<div class="a5say"><div><span>'+esc(zh)+'</span><div>'+btn('air5:read',ic('play',15),'a5icon','播放这句韩语')+btn('air5:copy',ic('copy',16),'a5icon','复制这句韩语')+'</div></div><strong lang="ko" id="a5phrase">'+esc(ko)+'</strong></div>'
 }
 function air5Route(dir,id){
- const inbound=dir==='in',title=inbound?'落地到民宿':'退房到登机',data=air5Data.steps[dir],status=air5Status(dir),total=data.length,checked=status.filter(Boolean).length,first=status.indexOf(false),base='air5:'+dir+':';
- const i=id==null?(first<0?'all':first):id==='all'?'all':+id;
- const meter='<div class="a5rail" aria-label="已完成 '+checked+' 步">'+data.map((x,j)=>btn(base+j,(status[j]?ic('check',14):j+1),'a5dot '+(status[j]?'a5done ':'')+(j===i?'a5on':''),'第 '+(j+1)+' 步 '+x.name+(status[j]?' 已完成':''))).join('')+'</div>';
- if(i==='all'||!data[i]){
+ const inbound=dir==='in',title=inbound?'落地到民宿':'退房到登机',data=air5Data.steps[dir],total=data.length,base='air5:'+dir+':';
+ const i=id==null?0:id==='all'?'all':+id;
+ if(!Number.isInteger(i)||!data[i]){
   const top=inbound?'12 月 28 日 · ZH633 · 13:55 抵达':'12 月 31 日 · ZH634 · 14:55 起飞';
-  const end=inbound?'已到盐仓，放下行李再逛。':'准备登机，记得带齐随身物品。';
-  modal(title+' · 概览','<section class="a5"><div class="a5bar"><b>'+top+'</b><span>'+checked+' / '+total+'</span></div>'+
-   (first<0?'<p class="a5end">'+end+'</p>':'')+
-   '<div class="a5index">'+data.map((x,j)=>'<div>'+btn('air5:tick:'+dir+':'+j,status[j]?ic('check',18):String(j+1),'a5dot'+(status[j]?' a5done':''),(status[j]?'取消完成':'完成')+x.name)+btn(base+j,'<span><b>'+x.name+'</b><small>'+x.loc+'</small>'+koLine7(x.signKo)+'</span>'+ic('arrow',17),'a5row')+'</div>').join('')+'</div><small>点圆圈勾选或撤销，点标题看步骤。'+(saved?'记录保存在本机。':'此浏览器暂时无法保存进度。')+'</small>'+
-   '<div class="a5endbar">'+btn('air5:help','求助','btn')+btn(first<0?'day:'+(inbound?0:3):base+first,first<0?'返回当天行程':'继续 · '+data[first].name,'btn a5main')+'</div></section>');
+  modal(title,'<section class="a5"><div class="a5bar"><b>'+top+'</b></div>'+
+   '<div class="a5index">'+data.map((x,j)=>'<div>'+btn(base+j,'<span class="a5dot">'+(j+1)+'</span><span class="a5line">'+x.name+'<small>'+x.loc+'</small>'+koLine7(x.signKo)+'</span>'+ic('arrow',17),'a5row')+'</div>').join('')+'</div></section>');
   return
  }
- const x=data[i],last=i===total-1,go=base+(last?'all':i+1);
+ const x=data[i],last=i===total-1;
  let visual='';
  if(x.sign&&typeof signImage==='function'){
   const s=signImage(x.sign);
@@ -119,8 +106,8 @@ function air5Route(dir,id){
  }
  if(!visual&&x.badges)visual='<div class="a5badges">'+x.badges.map(esc).join('<i>→</i>')+'</div>';
  const jump=x.quick?'<div class="a5quick">'+x.quick.map(([q,t])=>btn(q,t,'btn')).join('')+'</div>':'';
- const head='<div class="a5bar">'+btn(base+'all','全部步骤','a5text')+'<b>'+(i+1)+' / '+total+'　'+x.name+'</b>'+btn('air5:help','求助','a5text')+'</div>'+meter;
- const control='<div class="a5endbar">'+btn(i?base+(i-1):base+'all',i?'上一步':'概览','btn')+btn('air5:next:'+dir+':'+i,last?'完成并查看进度':status[i]?'下一步':'完成并继续','btn a5main')+btn(go,last?'跳过':'略过','btn')+'</div>';
+ const head='<div class="a5bar">'+btn(base+'all','全部步骤','a5text')+'<b>'+(i+1)+' / '+total+'　'+x.name+'</b></div>';
+ const control='<div class="a5endbar">'+(i?btn(base+(i-1),'上一步','btn'):'')+(last?'':btn(base+(i+1),'下一步 · '+data[i+1].name,'btn a5main'))+'</div>';
  modal(title,'<section class="a5">'+head+'<div class="a5lead"><small>'+x.loc+'</small>'+koLine7(x.signKo)+'<h3>'+x.label+'</h3></div><p class="a5copy">'+rich(x.body)+'</p>'+visual+jump+air5Say(x.zh,x.ko)+
   '<details><summary>'+x.sub+'</summary><p class="a5copy">'+rich(x.info)+'</p>'+air5Sources(x.links)+'</details>'+control+'</section>')
 }
@@ -134,16 +121,11 @@ function air5Help(){
 }
 function airportAction(cmd){
  if(!cmd.startsWith('air5:'))return false;
- const [,op,p,j]=cmd.split(':');
+ const [,op,p]=cmd.split(':');
  if(op==='help')air5Help();
  else if(op==='card')air5Route('in',2);
  else if(op==='in'||op==='out')air5Route(op,p);
- else if(op==='tick'||op==='next'){
-  if(!['in','out'].includes(p)||!air5Data.steps[p][+j])return true;
-  const list=air5Status(p);
-  list[+j]=op==='tick'?!list[+j]:true;save();
-  air5Route(p,op==='tick'||+j+1>=list.length?'all':+j+1)
- }else if(op==='copy'||op==='read'){
+ else if(op==='copy'||op==='read'){
   const s=$('#a5phrase')?.textContent;
   if(s)op==='copy'?copy(s):speak(s)
  }

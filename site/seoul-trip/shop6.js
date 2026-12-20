@@ -67,7 +67,7 @@ const shelf6=(()=>{
   mu:['MUSINSA 美妆','弘益路 18 号','mu',3,'#9e3460','一楼护肤快闪 · 指定款最高减 30%',['joodoc','nfc','mu']],
   da:['大创','弘大入口店 · 地下二层','da',2,'#b43a28','退税门槛与所需证件',['tax']],
   clothes:['现代百货','汝矣岛店 · 4F / B2','hy',0,'#12695f','六楼会员礼 · 面膜、饮品和九五折券',['h','tree']],
-  rr:['Rest & Recreation','RR 汉南旗舰店','rr',1,'#4e508a','旗舰店折扣待确认 · 试穿后问价',['rr']]
+  rr:['Rest & Recreation','RR 汉南旗舰店','rr',1,'#4e508a','汉南店优惠情况',['rr']]
  };
  const sections={
   oy:[['底妆','气垫|粉底'],['唇妆','唇妆'],['眼眉','眼影|眼线|眉妆|睫毛'],['腮红修容','腮红|高光|多用膏|修容'],['妆前定妆','妆前|定妆|遮瑕'],['护唇','唇部护理']],
@@ -76,9 +76,9 @@ const shelf6=(()=>{
   clothes:[['冬日穿搭','clothes'],['鞋履','shoes'],['韩牌上衣','extra']],
   rr:[['上装',0],['裤装与裙装',1],['鞋包配饰',2]]
  };
- const sources8={oy:'韩国官网彩妆销售总榜',rr:'官网精选 · 同款合并',mu:'11 月美妆综合榜',da:'大创商城 · 第三方销量榜',clothes:'百货选衣指南'};
+ const sources8={oy:'韩国官网彩妆销售总榜',rr:'官网款式 · 同款合并',mu:'11 月美妆综合榜',da:'大创商城 · 第三方销量榜',clothes:'百货选衣指南'};
  const note8={oy:'按 12 月 20 日韩国官网彩妆销售总榜前 100 名筛选。保留总榜名次，剔除已知网店限定款。组合与赠品以店内包装为准。',rr:'官网 BEST ITEM 共 111 个款色，按陈列顺序合并同款配色，略过标有官网独家、线下无法确认的款色。没有公开销量，韩文为检索译名，核对以款号和英文为准。',mu:'官方 11 月美妆月榜于 12 月 7 日发布。原榜十项，略过两款整箱饮料。保留综合排名，不能推断弘大店单品销量。',da:'K-Beauty Digest 收录的韩国大创商城分类销量排序。选单件或零售装，保留原名次。店内请用商品编号核对。',clothes:'参考现代百货品牌楼层和各品牌商品页，按旅行预算选衣服和鞋。商场未公布这些单品的销量，试穿前先确认店内有货。'};
- const ok8=x=>!['tao','equal'].includes(cmpSeoul.status(x.id).key)&&(!['clothes','rr'].includes(parent(x.g.id))||cost(x)!=null&&cost(x)<=500*rate);
+ const ok8=x=>!/^https?:/.test(x.image)&&!skip9(x)&&(!['clothes','rr'].includes(parent(x.g.id))||cost(x)!=null&&cost(x)<=500*rate);
  const base8=x=>x.p[0].split(' · ')[0].replace(/^[一二三四五六七八九十]+月棒球帽/,'月份棒球帽');
  const variants8=x=>lists.rr.filter(v=>base8(v)===base8(x)&&ok8(v)&&!restricted8(v));
  const restricted8=x=>/独家|线上限定|온라인\s*단독|공식\s*스토어\s*단독/.test([x.p[0],x.ko,x.original].join(' '));
@@ -105,8 +105,8 @@ const shelf6=(()=>{
   if(k==='oy'&&x.rank)return '彩妆总榜 '+x.rank;
   if(k==='mu'&&x.rank)return '美妆月榜 '+x.rank;
   if(k==='da'||k==='puff')return (k==='da'?'彩妆':'工具')+'榜 '+(k==='da'?[1,2,4,7,8]:[1,3,5,7,9])[x.i];
-  if(k==='rr')return '官网精选';
-  return k==='clothes'||k==='shoes'||k==='extra'?'试穿精选':''
+  if(k==='rr')return '官网款式';
+  return k==='clothes'||k==='shoes'||k==='extra'?'品牌目录':''
  }
  function fav(x,wide=false){
   const on=state.hearts[x.id];
@@ -163,8 +163,8 @@ const shelf6=(()=>{
   const r=cmpSeoul.status(x.id),num=String(i+1).padStart(2,'0'),v=x.g.id==='rr'?variants8(x).length:0;
   return '<article class="s6tile row8">'+btn('product:'+x.id,'<span class="s6shot">'+photo(x)+'<b class="count8">'+num+'</b></span>'+
   '<span class="copy8"><span class="rank8">'+rankText(x)+(v>1?' · '+v+' 款色':'')+'</span><strong>'+esc(x.p[0])+'</strong>'+koLine7(x.ko)+
-  '<span class="amt8">'+money(cost(x))+'<small>'+(r.key==='worth'?'比淘宝省 ¥'+fmt(r.diff):compareNet(x.id)!=null?'已录入':'参考')+'</small></span>'+
-  '<span class="tip8">'+rich(tip8(x))+'</span></span>','pick8')+fav(x)+'</article>'
+  '<span class="amt8">'+money(cost(x))+'<small>'+(r.key==='worth'?'比淘宝省 ¥'+fmt(r.diff):'参考')+'</small></span>'+
+  '</span>','pick8')+fav(x)+'</article>'
  }
  function page(){
   if(group==='wish')return basket();
@@ -172,17 +172,21 @@ const shelf6=(()=>{
   const k=parent(gid()),seq=sections[k],[nm,loc,,,ink]=stalls[k];
   last=gid();
   const ix=chosen8[k]??Math.max(0,seq.findIndex(a=>a[1]===group));
+  const all=Object.entries(lists).filter(([id])=>parent(id)===k).flatMap(([,rows])=>rows);
+  const verified=all.filter(x=>ok8(x)&&!restricted8(x)&&worth9(x));
   pool=select8(k,ix);
+  const compare=verified.length?'<div class="cap8"><b>韩国门店更省</b></div>'+verified.map(tile).join(''):'<p class="norec9">暂无已核实的韩国低价款</p>';
+
   return '<section class="s6 rack8" style="--shop8:'+ink+'"><header>'+btn(fromTrip?'backTrip8':'bag',ic('back6',15)+(fromTrip?' 回行程':' 店铺'),'tail8')+btn('wish',ic('heart',16)+' 心愿单 <span id="s6n">'+wishSize()+'</span>','tail8')+'</header>'+
    '<div class="sname8"><h1>'+nm+'</h1><span>'+loc+'　<span lang="ko">'+shopKoNames7[k]+'</span></span></div>'+
-   ticket8(k)+'<nav class="categories8" style="--cols8:'+Math.min(seq.length,3)+'" aria-label="本店品类">'+seq.map(([n],i)=>'<button type="button" data-cmd="cat8:'+i+'" aria-pressed="'+(ix===i)+'">'+n+'</button>').join('')+'</nav>'+
+   ticket8(k)+compare+audit9(all)+'<details class="reference9"><summary>'+ic('book',18)+'<span>商品图鉴</span><small>仅供认款</small></summary><nav class="categories8" style="--cols8:'+Math.min(seq.length,3)+'" aria-label="本店品类">'+seq.map(([n],i)=>'<button type="button" data-cmd="cat8:'+i+'" aria-pressed="'+(ix===i)+'">'+n+'</button>').join('')+'</nav>'+
    '<div class="cap8"><b>'+seq[ix][0]+' · '+pool.length+' 款</b>'+btn('s6info:'+gid(),sources8[k]+' '+ic('next6',11),'about8')+'</div>'+
-   (pool.length?pool.map(tile).join(''):'<p class="s6empty">暂无符合预算和比价条件的商品。</p>')+
-   '<p class="end8">12 月 20 日整理 · 门店价格与库存请现场确认</p></section>'
+   (pool.length?pool.map(tile).join(''):'<p class="s6empty">本类暂无可展示的款式。</p>')+
+   '</details></section>'
  }
  function info(g){
   const k=parent(g),s=sections[k][chosen8[k]??0][1],id=k==='da'?s:k;
-  modal('选品依据','<p>'+esc(note8[k])+'</p><p>每类至多 20 款。左上角是本页顺序。'+(['rr','clothes'].includes(k)?'按单件不超过 '+yuan(500)+' 筛选。':'')+'网页价格仅供参考。按同规格录入淘宝券后包邮价及韩国门店实际支付额，韩国更低才标出节省金额，淘宝更低或同价会移出本页。</p><small>12 月 20 日整理 · ¥1 ≈ ₩'+fmt(rate)+'</small>'+actions(link(gBy[id].url,'查看来源 ↗')))
+  modal('数据来源','<p>'+esc(note8[k])+'</p><p>每类至多 20 款。'+(['rr','clothes'].includes(k)?'按单件不超过 '+yuan(500)+' 筛选。':'')+'同款、同规格、活动在旅行期间有效，且韩国门店价低于淘宝到手价才推荐。</p><small>12 月 20 日整理 · ¥1 ≈ ₩'+fmt(rate)+'</small>'+actions(link(gBy[id].url,'查看来源 ↗')))
  }
  function colors8(x){
   if(x.g.id!=='rr')return '';
@@ -195,13 +199,13 @@ const shelf6=(()=>{
   const label=x.archive?'旧收藏':rankText(x);
   modal(esc(x.g.name)+(label?' · '+esc(label):''),'<div class="s6detail"><div class="s6main">'+photo(x,true)+'</div><div class="s6pager">'+arrow(-1)+fav(x,true)+arrow(1)+'</div>'+
    '<h3>'+esc(name)+'</h3>'+skuText7(x)+colors8(x)+'<div>'+money(cost(x))+' <small>'+priceSource7(x)+'</small></div>'+
-   actions(btn('ko7sku:'+x.id,'给店员看','btn accent')+compareBtn(x.id))+
+   quote9(x)+actions(btn('ko7sku:'+x.id,'给店员看','btn accent'))+
    (desc?'<p>'+rich(desc)+'</p>':'')+
    actions((x.sku?btn('s6sku:'+x.id,ic('copy',15)+' '+esc(x.sku),'btn','复制商品编号 '+x.sku):''))+
    '<label>个人备注<textarea maxlength="300" rows="2" id="s6memo" placeholder="尺码、色号或想试的款式">'+esc(m()[x.id]||'')+'</textarea></label>'+
    actions(btn('s6note:'+x.id,'保存备注','btn accent')+btn('wish','查看心愿单'))+
-   '<small>'+(k==='rr'?'按官网陈列顺序，序号不代表销量。':'')+'网页标价可能含券。价格、赠品和库存请在门店确认。</small>'+
-   actions((/^https?:\/\//i.test(url)?link(url,'商品来源 ↗'):'')+(x.legacy&&goodsPhotos[x.id]?.source&&goodsPhotos[x.id].source!==url?link(goodsPhotos[x.id].source,'图片来源 ↗'):'')+btn('s6info:'+k,'选品说明'))+'</div>')
+   '<small>'+(k==='rr'?'按官网陈列顺序，序号不代表销量。':'')+'</small>'+
+   actions((/^https?:\/\//i.test(url)?link(url,'商品来源 ↗'):'')+(x.legacy&&goodsPhotos[x.id]?.source&&goodsPhotos[x.id].source!==url?link(goodsPhotos[x.id].source,'图片来源 ↗'):''))+'</div>')
  }
  function wishrow(x,own){
   const {id}=x,bought=!!state.bought[id],note=own?x.note:m()[id],total=own?(x.unit==null?null:x.unit*x.qty):cost(x);
@@ -211,7 +215,7 @@ const shelf6=(()=>{
    btn(own?(x.img?'myphoto:':'editwish:')+id:'product:'+id,img,'s6thumb',name)+
    btn((own?'editwish:':'product:')+id,'<small>'+esc(store)+'</small><strong>'+esc(name)+'</strong>'+(own?'':koLine7(x.ko))+money(total)+(own?'':'<small>'+priceSource7(x)+'</small>'),'s6label')+'</div>'+
    (note?'<p>'+esc(note)+'</p>':'')+'<div class="s6opts">'+boughtBtn(id)+
-   (own?btn('editwish:'+id,'编辑','plain')+btn('removewish:'+id,'删除','plain'):btn('cmp:one:'+id,cmpSeoul.status(id).label==='待核价'?'比价':cmpSeoul.status(id).label,'plain')+btn('product:'+id,'备注','plain')+btn('like:'+id,'移除','plain'))+'</div></article>'
+   (own?btn('editwish:'+id,'编辑','plain')+btn('removewish:'+id,'删除','plain'):btn('like:'+id,'移除','plain'))+'</div></article>'
  }
  function basket(){
   const all=picklist(),n=wishSize(),got=[...all,...state.personal].filter(x=>state.bought[x.id]).length;
@@ -238,8 +242,8 @@ const shelf6=(()=>{
   if(c==='shop'&&gBy[id]){fromTrip=tab==='trip'?{d:didx,y:window.scrollY||0}:null;const k=parent(id);chosen8[k]=Math.max(0,sections[k].findIndex(a=>a[1]===id));resume=0;return false}
   if(c==='cat8'){
    const k=parent(gid());if(!sections[k][+id])return true;
-   chosen8[k]=+id;const open=$('.ticket8')?.open;
-   render(true);if(open&&$('.ticket8'))$('.ticket8').open=true;
+   chosen8[k]=+id;const open=$('.ticket8')?.open,audit=$('.audit9')?.open;
+   render(true);if($('.reference9'))$('.reference9').open=true;if(audit&&$('.audit9'))$('.audit9').open=true;if(open&&$('.ticket8'))$('.ticket8').open=true;
    const nav=$('.categories8');if(nav?.getBoundingClientRect&&nav.getBoundingClientRect().top<0)nav.scrollIntoView({block:'start'});
    return true
   }
