@@ -37,4 +37,4 @@ function dispatch(cmd){
 function step5(d,i){
  let x=fPlan(d)[i];return '<span class="priority5 '+(x.lock?'lock':'')+'">'+x.tag+'</span>'
 }
-function price5(id,pr){let n=compareNet(id);return n==null?pair(pr):'<small>已录实付</small>'+pair(n)}
+function price5(id,pr){let n=compareNet(id);return n==null?pair(pr):'<small>韩国官网参考</small>'+pair(n)}

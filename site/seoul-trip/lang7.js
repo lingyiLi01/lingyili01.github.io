@@ -2,7 +2,7 @@
 const shopKoNames7={oy:'올리브영',mu:'무신사 뷰티',rr:'레스트앤레크레이션',da:'다이소',clothes:'더현대 서울'};
 const zoneNames7=['홍대','한남동','둔촌동','인천'];
 function koLine7(s){return s?'<small class="ko7" lang="ko">'+esc(s)+'</small>':''}
-function priceSource7(x){return x.p[1]==null?'未公布':(['da','puff'].includes(x.g.id)?'大创参考价':'韩国网价 · 门店未核')}
+function priceSource7(x){const q=net9(x);if(q)return '12/20 '+q.krType+' · 门店未核';return x.p[1]==null?'未公布':(['da','puff'].includes(x.g.id)?'大创参考价':'韩国网价 · 门店未核')}
 function skuText7(x){
  return '<div class="sku7">'+(x.original?'<small lang="en">'+esc(x.original)+'</small>':'')+
  (x.model?'<b>'+esc(x.model)+'</b>':'')+(x.translated?'<small>韩文检索译名</small>':'')+koLine7(x.ko)+'</div>'
@@ -52,6 +52,7 @@ function langAction7(cmd){
   const x=shelf6.items.get(id);if(!x)return false;
   modal('给店员看','<div class="show7">'+(x.image?'<img alt="" referrerpolicy="no-referrer" src="'+esc(x.image)+'">':'')+
   '<div lang="ko">이 제품 있나요?</div><p>请问有这款吗？</p><h3>'+esc(x.p[0])+'</h3>'+skuText7(x)+
+  (worth9(x)?'<div lang="ko">매장에서도 온라인 가격으로 살 수 있나요?</div><p>门店也能享受官网价吗？</p>'+pair(net9(x).krw):'')+
   (x.sku?'<small>商品编号　'+esc(x.sku)+'</small>':'')+actions((x.ko?btn('copy:'+x.ko,'复制韩文','btn accent'):'')+
   (x.model?btn('copy:'+x.model,'复制款号'):x.sku?btn('s6sku:'+x.id,'复制编号'):''))+'</div>')
  }else return false;

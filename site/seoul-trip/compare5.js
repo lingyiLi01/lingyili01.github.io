@@ -50,57 +50,109 @@ const checked9 = {
   "extra-3":{"note":"黑色宽版未核实。"},
   "extra-4":{"note":"黑色同款未核实。"},
 };
-// Only exact, current in-store vs delivered pairs may be promoted. No qualifying pair in this snapshot.
-const matched9 = new Map();
+// A dated online comparison, never a promise of a store checkout price.
 function observed9(x){
  if(!x||x.archive)return;
- return checked9[x.sku]||checked9[x.id]
+ return other10[x.sku]||other10[x.id]||checked9[x.sku]||checked9[x.id]
+}
+function grade10(krw,cny,fx){
+ const cents=Math.round(cny*100);
+ if(!(krw>0&&cents>0&&fx>0)||![krw,cny,fx].every(Number.isFinite))return null;
+ // Compare the unrounded amounts. Floor the buying ceiling to an integer won.
+ const base=cents*fx,price=krw*100,cap=Math.floor(base*9/1000+1e-8);
+ const priority=krw<=Math.floor(base*8/1000+1e-8);
+ const key=krw<=cap?'worth':price>base?'tao':Math.abs(price-base)<1e-8?'equal':'narrow';
+ const label=key==='worth'?(priority?'优先购买':'值得考虑'):key==='tao'?'国内更低':key==='equal'?'两地同价':'未省到 10%';
+ const diff=Math.round((cents-price/fx)+1e-8)/100;
+ const rounded=Math.round((base-price)*1000/base)/10;
+ const pct=!priority&&rounded===20?19.9:key==='narrow'&&rounded===10?9.9:rounded;
+ return {key,label,diff,pct,cap,priority,krw,cny}
 }
 function net9(x){
- const p=x&&!x.archive&&matched9.get(x.id);
- if(!p?.sameSku||!p.storeURL||!p.taobaoURL||!(p.krw>0&&p.cny>0&&rate>0))return null;
- const diff=(Math.round(p.cny*100)-Math.round(p.krw*100/rate))/100;
- return {diff,key:diff>0?'worth':diff<0?'tao':'equal',label:diff>0?'韩国省 ¥'+fmt(diff):diff<0?'国内省 ¥'+fmt(-diff):'同价',...p}
+ if(!x||x.archive||!x.sku)return null;
+ const p=quotes10[x.g.id+':'+x.sku];
+ if(!p||!p.variant||!p.cnShop||!p.krURL?.startsWith('https://')||!p.cnURL?.startsWith('https://')||(p.ref&&p.ref!==x.model))return null;
+ const s=grade10(p.kr,p.cn,rate);if(!s)return null;
+ const channel=p.cnShop.startsWith('天猫')?'天猫':'淘宝';
+ const result={...p,...s,channel};
+ // A Korean discount expiring before arrival belongs only in the audit.
+ if(p.krUntil&&p.krUntil<'2026-12-28'){result.key='ended';result.label='出发前结束'}
+ return result
 }
 function worth9(x){return net9(x)?.key==='worth'}
 function skip9(x){
  const q=net9(x);
- if(q)return q.diff<=0;
- // A cheaper observed CN offer only suppresses a listing. It cannot establish a verified saving.
- return !!observed9(x)?.cn?.some(([cn])=>x.p[1]>0&&cn*rate<=x.p[1])
+ if(q)return q.key!=='worth';
+ return x.sku==='4656181'||!!observed9(x)?.cn?.length
+}
+const basis10='12/20 线上比价';
+function asOf10(){
+ return new Date(Date.now()+9*3600000).toISOString().slice(0,10)
+}
+function tag10(r){
+ const until=r.until;
+ if(!until)return '';
+ if(until<asOf10())return '国内优惠已结束 · 仅供历史比价';
+ if(until<'2026-12-28')return '国内优惠 '+r.end+' 截止（出发前）';
+ return '国内优惠至 '+(r.end||until.replaceAll('-','/'))
+}
+function priceTag10(r){
+ return r.channel+(r.ordinary?' 88VIP':'')
+}
+function figures10(r){
+ return '<span class="duo10"><span>'+esc(r.krType==='官网起价'?'韩国官网':r.krType)+'</span><b>₩'+fmt(r.krw,0)+(r.krType==='官网起价'?' 起':'')+' <i>≈ ¥'+fmt(r.krw/rate)+'</i></b><span>'+priceTag10(r)+'</span><b>¥'+fmt(r.cny)+'</b></span>'
+}
+function saveTag10(r){
+ return '<span class="save10'+(r.priority?'':' soft10')+'">'+r.label+'<b>省 ¥'+fmt(r.diff)+' · '+fmt(r.pct)+'%</b></span>'
+}
+function paired10(r){
+ const good=r.key==='worth';
+ const dates=[r.krUntil&&'韩方特价至 '+r.krUntil.slice(5).replace('-','/'),tag10(r)].filter(Boolean);
+ const record=r.cnURL.includes('taouq.com')?'淘优券':'虎窝淘';
+ return '<section class="proof10">'+
+  '<div class="by10">'+basis10+' · '+esc(r.basis)+'</div>'+
+  '<h4>'+esc(r.variant)+'</h4>'+figures10(r)+
+  (r.ordinary?'<p>非会员 '+yuan(r.ordinary)+'</p>':'')+
+  (good?saveTag10(r)+'<p class="cap10">到店买入上限 <b>₩'+fmt(r.cap,0)+'</b> ≈ ¥'+fmt(r.cap/rate)+'<br>在此价以内，按本次国内报价至少省 10%。</p>':'<p><b>'+r.label+'</b>'+(r.key==='ended'?' · 该折扣不计入旅行推荐。':'')+'</p>')+
+  (dates.length?'<p class="warn10">'+dates.join(' · ')+'</p>':'')+
+  (r.fit?'<p>'+esc(r.fit)+'</p>':'')+
+  '<p><b>韩国</b>　'+(r.old?'原价 '+pair(r.old)+'。':'')+esc(r.krExtra||'')+'首尔门店价与库存未核实。</p>'+
+  '<p><b>国内</b>　'+esc(r.cnShop)+'。'+esc(r.promo)+'</p>'+
+  '<div class="refs10">'+link(r.krURL,'韩国官网 ↗','jump8')+link(r.cnURL,r.channel+'报价 · '+record+'转载 ↗','jump8')+(r.specURL?link(r.specURL,'品牌规格 ↗','jump8'):'')+'</div></section>'
 }
 function facts9(x,withKR,dir){
- const doc=observed9(x),pr=x.p[1],offers=doc?.cn||[],daiso=['da','puff'].includes(x.g.id);
  const q=net9(x);
- if(q)return '<p>门店 '+pair(q.krw)+'<br>淘宝 '+yuan(q.cny)+'<br>'+q.label+'</p>';
- const kr=doc?.alt??pr;
- let body=withKR&&kr>0?'<p>'+(daiso?'大创标价参考':'韩国网价')+' '+pair(kr)+'</p>':'';
+ if(q)return paired10(q);
+ const doc=observed9(x),pr=x.p[1],offers=doc?.cn||[],da=['da','puff'].includes(x.g.id),kr=doc?.alt??pr;
+ let body=withKR&&kr>0?'<p>'+(da?'大创标价参考':'韩国网价')+' '+pair(kr)+'</p>':'';
  if(!withKR&&kr&&kr!==pr)body+='<p>韩国官网促销 '+pair(kr)+'</p>';
- if(offers.length){
-  for(const [p,d,s,u] of offers){
-   const channel=daiso?'淘宝':'天猫';
-   body+='<p>'+channel+'价 '+yuan(p)+'<br>'+link(u,esc(d+' · '+s+'（转载）')+' ↗','jump8')+'</p>'
-  }
- }else body+='<p>淘宝同款暂无可靠报价</p>';
- if(doc?.offline)body+='<p>淘宝原价 '+yuan(28.5)+'</p><p>'+link(doc.offline,'2025/08/30 大创同价购入记录 ↗','jump8')+'</p>';
+ for(const [p,d,s,u] of offers){
+  body+='<p>国内报价 '+yuan(p)+'<br>'+link(u,esc(d+' · '+s+'（转载）')+' ↗','jump8')+'</p>'
+ }
  if(doc?.note)body+='<p>'+rich(doc.note)+'</p>';
- if(dir&&/^https:\/\//.test(x.p[3]))body+='<div>'+link(x.p[3],daiso?'韩国标价记录 ↗':'韩国官网 ↗','jump8')+'</div>';
+ if(dir&&/^https:\/\//.test(x.p[3]))body+='<div>'+link(x.p[3],da?'韩国标价记录 ↗':'韩国官网 ↗','jump8')+'</div>';
  return body
 }
 function quote9(x,withKR=false){
  if(!x||x.archive)return '';
- return '<section class="quote9 cmp5">'+facts9(x,withKR,false)+'</section>'
+ const r=net9(x);if(r)return paired10(r);
+ const body=facts9(x,withKR,false);
+ return body?'<section class="quote9 cmp5">'+body+'</section>':''
 }
 function audit9(list){
- const rows=[...new Map(list.filter(x=>observed9(x)?.cn?.length).map(x=>[x.id,x])).values()];
+ const seen=new Set();
+ const rows=list.filter(x=>{
+  const q=net9(x),k=q?.series||x.id;
+  if(seen.has(k)||!(q?q.key!=='worth':observed9(x)?.cn?.length))return false;
+  seen.add(k);return true
+ });
  if(!rows.length)return '';
- return '<details class="ticket8 audit9"><summary>'+ic('money',19)+'<span>比价记录 · '+rows.length+' 款</span><b>＋</b></summary>'+
-  '<section><small>2026/12/20　参考报价，缺少弘大店同期收银价</small></section>'+
+ return '<details class="ticket8 audit9"><summary>'+ic('money',19)+'<span>未入选 · '+rows.length+' 款</span><b>＋</b></summary>'+
   rows.map(x=>'<section><h3>'+esc(x.p[0])+'</h3>'+koLine7(x.ko)+facts9(x,true,true)+'</section>').join('')+'</details>'
 }
 const cmpSeoul={
  status:id=>net9(shelf6.items.get(id))||{key:'pending',label:'参考价',diff:null},
- worthCount:()=>[...shelf6.items.values()].filter(worth9).length
+ worthCount:()=>new Set([...shelf6.items.values()].filter(worth9).map(x=>net9(x).series||x.id)).size
 };
 function compareBtn(){return ''}
 function compareAction(){return false}
