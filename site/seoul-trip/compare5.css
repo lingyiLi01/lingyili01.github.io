@@ -1,0 +1,40 @@
+/* In-store comparison · warm receipts, mobile first */
+.cmp5{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cmp5 .price{white-space:normal}
+.cmp5top,.cmp5row,.cmp5save,.cmp5tabs{display:flex;align-items:center;gap:12px}
+.cmp5go.btn{background:#fff3e6;color:#923d23;border-color:#f1d6bc}
+.cmp5tag{display:inline-block;font:500 12px/1.5 system-ui;color:#855028;background:#f7ead7;padding:2px 9px;border-radius:20px;vertical-align:middle}
+.cmp5top{margin-bottom:14px}
+.cmp5top h3{margin:3px 0}
+.cmp5pic,.cmp5row .goodsimg{flex:none;width:65px;height:65px}
+.cmp5pic .goodsimg{width:100%;height:100%}
+.cmp5 .goodsimg{border:1px solid var(--line);background:white;border-radius:13px;object-fit:contain}
+.cmp5call{display:grid;gap:4px;border-radius:18px;padding:14px 16px;background:linear-gradient(125deg,#fceadd,#fdf4d9);color:#6d341c;border:1px solid #ecd9bd}
+.cmp5call strong{font:750 1.16rem/1.48 var(--serif)}
+.cmp5call>span{font-size:14px;line-height:1.56}
+.cmp5call small{color:#6f503e;font-size:13px}
+.cmp5saving{background:linear-gradient(125deg,#e4f4ec,#faf8e6);color:#135748;border-color:#d5e7d4}
+.cmp5saving small{color:#395749}
+.cmp5tabs{flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+.cmp5tabs .btn{padding:7px 10px;min-height:37px;font-size:13px}
+.cmp5cat{padding:20px 0 7px;font-family:var(--serif)}
+.cmp5row{width:100%;padding:11px 0;gap:11px;border-bottom:1px solid #efdfd2}
+.cmp5row i{font:normal 22px/1 system-ui;color:#925b3a;padding-right:3px}
+.cmp5row strong{font-size:15px}
+.cmp5row small,.cmp5meta{display:block;font-size:13px}
+.cmp5meta{color:var(--muted)}
+.cmp5inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;margin:16px 0 8px}
+.cmp5inputs label{margin:0;min-width:0;display:block;font-size:.88rem;font-weight:600;color:#674a37}
+.cmp5inputs input{display:block;min-width:0;width:100%;font-size:16px;font-weight:450;color:#362618;padding:10px 9px;min-height:46px;border:1px solid var(--line);border-radius:12px;background:white;margin:5px 0 0}
+.cmp5inputs input::placeholder{font-size:13px}
+.cmp5fine{font-size:13px;margin:10px 0}
+.cmp5save{display:grid;grid-template-columns:1.45fr 1fr;gap:8px;margin:14px 0 17px}
+.cmp5save .primary,.cmp5save .btn{margin:0;min-height:44px}
+.cmp5block{padding:16px 0;border-top:1px solid var(--line)}
+.cmp5block p{font-size:15px;margin:.35rem 0}
+.cmp5block .actions{margin:10px 0 8px}
+.cmp5block>small{margin-top:7px}
+.cmp5quote{font-size:13px;color:#69574f;margin:10px 0 0;line-height:1.66}
+.cmp5source{text-decoration:underline;color:var(--gold);text-underline-offset:3px}
+.cmp5alt .cmp5row{margin:13px 0;padding:10px;background:#fff6eb;border:1px solid var(--line);border-radius:16px}
+@media(max-width:355px){.cmp5inputs label{font-size:13px}.cmp5inputs input::placeholder{font-size:12px}.cmp5tabs .btn{padding:7px}.cmp5row .goodsimg{width:52px;height:52px}}

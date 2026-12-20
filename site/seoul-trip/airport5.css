@@ -1,0 +1,49 @@
+/* Airport walkthrough */
+.a5{color:#3c3027;font-size:15px}
+.a5 .a5bar,.a5 .a5rail,.a5 .a5endbar,.a5 .a5say>div,.a5 .a5say>div>div,.a5 .a5quick,.a5 .a5index>div,.a5 .a5row,.a5 .a5badges,.a5 .a5sources{display:flex;align-items:center;gap:7px;justify-content:space-between}
+.a5 .a5bar{margin-top:-8px;min-height:35px;font-size:14px}
+.a5 .a5bar>b{font-size:14px}
+.a5 .a5text{font-size:14px;color:#99502d;text-decoration:underline;text-decoration-color:#dfb799;text-underline-offset:4px;padding:6px 1px;min-height:37px}
+.a5 .a5rail{margin:5px 0 13px;gap:2px;position:relative}
+.a5 .a5rail:before{position:absolute;content:'';left:3%;width:94%;height:1px;background:#efd5c0}
+.a5 .a5dot{display:grid;place-items:center;position:relative;height:34px;width:34px;border-radius:50%;font:600 14px/1 system-ui;color:#885433;background:#fff8f0;border:1px solid #ead3c3;flex:0 0 auto}
+.a5 .a5done{color:#175852;background:#e5f3eb;border-color:#9bcabb}
+.a5 .a5on{color:white;background:#ae482d;border-color:#ae482d;box-shadow:0 0 0 3px #f6dcce}
+.a5 .a5lead{margin:10px 0 5px}
+.a5 .a5lead small{color:#925025;font-weight:600;font-size:13px}
+.a5 .a5lead h3{font:800 20px/1.5 var(--serif);margin:2px 0 0}
+.a5 p.a5copy{font-size:15px;line-height:1.62;margin:4px 0 11px;color:#524238}
+.a5 .a5visual{display:block;overflow:hidden;position:relative;width:100%;height:clamp(88px,14vh,138px);border-radius:15px;background:#fee8ce}
+.a5 .a5visual .shot{width:100%;height:100%;object-fit:cover}
+.a5 .a5visual span{position:absolute;display:flex;align-items:center;gap:5px;padding:4px 9px;color:#fff;background:#31241fbd;bottom:7px;left:7px;font-size:12px;border-radius:14px;max-width:94%;text-align:left}
+.a5 .a5sign img{width:100%;height:auto;object-fit:contain}
+.a5 .a5quick,.a5 .a5sources{justify-content:flex-start;flex-wrap:wrap;margin:10px 0}
+.a5 .a5quick .btn{flex:1;min-width:fit-content;min-height:39px;color:#325e55;background:#f2f9f6;border-color:#d6e8dd;font-size:14px;padding:7px}
+.a5 .a5say{border-radius:14px;background:#fff1de;padding:7px 12px 12px;margin:11px 0 4px}
+.a5 .a5say>div>div{gap:5px}
+.a5 .a5say>div>span,.a5 .a5urgent b{color:#795333;line-height:1.4;font-size:13px}
+.a5 .a5icon{background:#fffdf9;color:#9d4826;display:grid;place-items:center;width:35px;height:35px;border-radius:50%;border:1px solid #efddca}
+.a5 .a5say strong,.a5 .a5urgent span{font-size:19px;line-height:1.45;display:block;margin-top:3px;word-break:keep-all;overflow-wrap:anywhere;user-select:text}
+.a5 details{border-bottom:1px dashed #e4d5c7}
+.a5 summary{font-size:14px;line-height:1.45;font-weight:600;color:#854327;cursor:pointer;padding:10px 1px}
+.a5 .a5sources{gap:5px 15px}
+.a5 .a5src{font-size:13px;padding:4px 0;color:#365f58;text-decoration:underline;text-underline-offset:4px}
+.a5 .a5endbar{position:sticky;bottom:0;padding:10px 0 max(11px,env(safe-area-inset-bottom));z-index:1;background:#fffcf8f7;border-top:1px solid #f0e0d7;box-shadow:0 -5px 10px #fffcf890;margin-top:6px}
+.a5 .a5endbar .btn{padding:8px 10px;font-size:14px;min-height:43px}
+.a5 .a5endbar .a5main{flex:1;background:#ad482b;color:#fff;border-color:#ad482b;font-weight:650}
+.a5 .a5badges{background:#edf4ee;border-radius:13px;justify-content:space-evenly;color:#285047;font-weight:600;padding:12px 7px;font-size:14px;line-height:1.4}
+.a5 .a5badges i{font-style:normal;color:#6c8b7b}
+.a5 .a5index>div{border-bottom:1px dashed #e5d6c9;gap:11px}
+.a5 .a5index .a5row{flex:1;padding:10px 0;text-align:left;gap:6px}
+.a5 .a5index small{display:block;margin:2px 0 0;line-height:1.36}
+.a5 .a5index+small{display:block;margin:10px 0 0}
+.a5 .a5end{background:#e8f4eb;padding:10px 13px;color:#215f53;border-radius:12px}
+.a5 .a5phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.a5 .a5phones a{background:#eaf3ef;color:#21594e;border-radius:15px;padding:10px;min-width:0}
+.a5 .a5phones a:nth-child(-n+2){background:#ffecdf;color:#9e3f25}
+.a5 .a5phones strong,.a5 .a5phones small{display:block;font-size:13px}
+.a5 .a5phones b{font-size:clamp(15px,4.4vw,20px);letter-spacing:-.03em;display:block;margin:3px 0;text-decoration:underline;text-underline-offset:3px}
+.a5 .a5phones a:nth-child(-n+2) b{font-size:25px}
+.a5 .a5urgent{padding:8px 12px 10px;background:#fff;border:1px solid #efddcc;border-radius:15px}
+.a5 .a5urgent b{display:block;margin-top:5px}
+@media(max-width:355px){.a5 .a5dot{width:30px;height:30px}.a5 .a5bar>b{font-size:13px}.a5 .a5badges,.a5 .a5endbar .btn{font-size:13px}.a5 .a5phones b{font-size:14px}.a5 .a5endbar .btn{padding:7px}}

@@ -1,0 +1,18 @@
+.din-more{background:#fff4e1;color:#833e20;border-color:#f4d8b1}
+.din-root .din-hint{margin:0 0 15px;padding:12px 14px;background:#fff1da;color:#733f24;line-height:1.65;border-radius:15px;font-size:15px}
+.din-selector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 13px}
+.din-pick{line-height:1.4;min-height:69px;padding:8px 4px;background:#fff;border:1px solid #e8dfd4;border-radius:15px;color:#4f4039;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px}
+.din-pick small{color:#976049;font-size:12px;line-height:1.4;margin:0}
+.din-pick b{font-size:14px;overflow-wrap:anywhere}.din-pick.din-chosen{background:#feeadb;color:#81381f;border-color:#d99272;box-shadow:0 2px 4px #ecbc941a}
+.din-card{padding:15px;background:white;border:1px solid #eadfd2;border-radius:20px;box-shadow:0 4px 14px #b7622008}
+.din-card h3{font-size:19px;margin:0 0 7px;line-height:1.4}
+.din-card p{font-size:15px;line-height:1.65;margin:6px 0 9px}
+.din-clock,.din-bill,.din-links{display:flex;align-items:center;gap:7px;color:#754935;font-size:14px;line-height:1.55}
+.din-clock svg{flex-shrink:0}.din-bill{justify-content:space-between;flex-wrap:wrap;margin:11px 0 8px;padding:9px 0;border-top:1px dashed #eee2d1;border-bottom:1px dashed #eee2d1}
+.din-card .actions,.din-root .actions{gap:6px;margin:10px 0}.din-card .btn,.din-root .btn{padding:8px 10px;min-height:40px;font-size:14px}
+.din-words{display:grid;gap:4px;margin:10px 0 5px;overflow-wrap:anywhere;background:#f6f7ef;color:#32554c;border-radius:12px;padding:11px 12px;line-height:1.5}
+.din-words span{font-size:14px}.din-photo .strip.tight{height:105px;margin:13px 0 0}
+.din-links{justify-content:flex-start;gap:16px;margin-top:8px}.din-src{color:#845033;font-size:13px;min-height:34px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.din-root>small{display:block;margin-top:14px;font-size:13px;line-height:1.6}
+@media(max-width:350px){.din-card{padding:11px}.din-pick b{font-size:13px}.din-card .btn{padding:7px 8px}}
+
